@@ -1,0 +1,461 @@
+"""A two-language Deese-Roediger-McDermott recognition experiment.
+
+Run with: python main.py
+Requires PsychoPy for stimulus presentation. The setup screen uses Tkinter.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import random
+import re
+import sys
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+try:
+    from psychopy import core, event, visual
+except ImportError:  # Keep the setup screen usable enough to explain the missing dependency.
+    core = event = visual = None
+
+import tkinter as tk
+from tkinter import messagebox, ttk
+
+
+APP_DIR = Path(__file__).resolve().parent
+WORDLISTS_FILE = APP_DIR / "wordlists.json"
+INSTRUCTIONS_FILE = APP_DIR / "instructions.json"
+CONFIG_FILE = APP_DIR / "config.json"
+LANGUAGES = {
+    "english": "English",
+    "danish": "Danish",
+    "spanish": "Spanish",
+    "polish": "Polish",
+}
+RESPONSE_LABELS = {
+    "english": ("Old", "New"),
+    "danish": ("Gammel", "Ny"),
+    "spanish": ("Antigua", "Nueva"),
+    "polish": ("Stare", "Nowe"),
+}
+CSV_FIELDS = [
+    "participant_id", "experiment_id", "started_at", "language", "language_order",
+    "wordlist_id", "wordlist_position", "trial_position", "word", "response",
+    "response_label", "is_old", "item_type", "reaction_time_seconds", "answered_at",
+]
+
+
+def load_json(path: Path) -> Any:
+    with path.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def load_config() -> dict[str, Any]:
+    defaults = {
+        "fixation_duration": 1.0,
+        "word_duration": 1.5,
+        "inter_word_interval": 0.5,
+        "recall_duration": 20.0,
+        "rest_duration": 120.0,
+        "output_directory": "data",
+    }
+    if CONFIG_FILE.exists():
+        loaded = load_json(CONFIG_FILE)
+        if not isinstance(loaded, dict):
+            raise ValueError("config.json must contain a JSON object.")
+        defaults.update(loaded)
+    for key in ("fixation_duration", "word_duration", "inter_word_interval", "recall_duration", "rest_duration"):
+        try:
+            defaults[key] = float(defaults[key])
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{key} in config.json must be a number.") from exc
+        if defaults[key] < 0:
+            raise ValueError(f"{key} in config.json cannot be negative.")
+    if defaults["word_duration"] <= 0:
+        raise ValueError("word_duration must be greater than zero.")
+    return defaults
+
+
+def classify_recognition(word: str, language_data: dict[str, Any]) -> tuple[bool, str]:
+    if word in language_data["wordlist"]:
+        return True, "studied"
+    if word == language_data["critical_lure"]:
+        return False, "critical_lure"
+    if word in language_data["unrelated"]:
+        return False, "unrelated"
+    return False, "other"
+
+
+def validate_inputs(wordlists: Any, instructions: Any) -> None:
+    if not isinstance(wordlists, list) or len(wordlists) < 2 or len(wordlists) % 2:
+        raise ValueError("wordlists.json must contain an even number of at least two wordlists.")
+    if not isinstance(instructions, dict):
+        raise ValueError("instructions.json must contain an object keyed by language.")
+    for language in LANGUAGES:
+        if not instructions.get(language):
+            raise ValueError(f"instructions.json is missing instructions for {language}.")
+    ids: set[str] = set()
+    for item in wordlists:
+        if not isinstance(item, dict) or "id" not in item:
+            raise ValueError("Every wordlist must be an object with an id.")
+        item_id = str(item["id"])
+        if item_id in ids:
+            raise ValueError(f"Duplicate wordlist id: {item_id}.")
+        ids.add(item_id)
+        for language in LANGUAGES:
+            data = item.get(language)
+            required = ("critical_lure", "wordlist", "unrelated", "recognition")
+            if not isinstance(data, dict) or any(key not in data for key in required):
+                raise ValueError(f"Wordlist {item_id} is missing {language} data.")
+            if not all(isinstance(data[key], list) for key in ("wordlist", "unrelated", "recognition")):
+                raise ValueError(f"Wordlist {item_id} has invalid word arrays for {language}.")
+
+
+class ResultWriter:
+    """Persist the current session after each recognition response."""
+
+    def __init__(self, output_dir: Path, participant_id: str, session: dict[str, Any]):
+        output_dir.mkdir(parents=True, exist_ok=True)
+        stamp = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
+        safe_id = re.sub(r"[^A-Za-z0-9_-]+", "_", participant_id).strip("_") or "participant"
+        self.base = output_dir / f"{safe_id}_{stamp}"
+        self.session = session
+        self.json_path = self.base.with_suffix(".json")
+        self.csv_path = self.base.with_suffix(".csv")
+        self.save()
+
+    def save(self) -> None:
+        temp_path = self.json_path.with_suffix(".json.tmp")
+        with temp_path.open("w", encoding="utf-8") as handle:
+            json.dump(self.session, handle, ensure_ascii=False, indent=2)
+            handle.write("\n")
+        temp_path.replace(self.json_path)
+        with self.csv_path.open("w", encoding="utf-8-sig", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=CSV_FIELDS, extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(self.session["responses"])
+
+
+class Experiment:
+    def __init__(self, participant_id: str, languages: list[str], config: dict[str, Any], wordlists: list[dict[str, Any]], instructions: dict[str, str]):
+        self.participant_id = participant_id
+        self.languages = languages
+        self.config = config
+        self.wordlists = wordlists
+        self.instructions = instructions
+        self.window = None
+        self.mouse = None
+        self.session: dict[str, Any] = {}
+        self.writer: ResultWriter | None = None
+
+    def check_escape(self) -> None:
+        if "escape" in event.getKeys(keyList=["escape"]):
+            raise KeyboardInterrupt("Experiment stopped by experimenter.")
+
+    def wait(self, seconds: float) -> None:
+        deadline = core.getTime() + seconds
+        while core.getTime() < deadline:
+            self.check_escape()
+            core.wait(min(0.02, max(0, deadline - core.getTime())))
+
+    def show_text(self, text: str, height: float = 0.06, pos: tuple[float, float] = (0, 0), color: str = "white") -> visual.TextStim:
+        stimulus = visual.TextStim(self.window, text=text, color=color, height=height, pos=pos, wrapWidth=1.45, units="height")
+        stimulus.draw()
+        return stimulus
+
+    def fixation(self) -> None:
+        self.window.color = "black"
+        self.window.flip()
+        self.show_text("+", height=0.09)
+        self.window.flip()
+        self.wait(self.config["fixation_duration"])
+
+    def present_study(self, assigned: dict[str, list[dict[str, Any]]]) -> None:
+        for language_order, language in enumerate(self.languages, start=1):
+            if language not in assigned:
+                continue
+            for list_position, item in enumerate(assigned[language], start=1):
+                self.fixation()
+                for word in item[language]["wordlist"]:
+                    self.show_text(word, height=0.09)
+                    self.window.flip()
+                    self.wait(self.config["word_duration"])
+                    self.window.color = "black"
+                    self.window.flip()
+                    self.wait(self.config["inter_word_interval"])
+                self.window.color = "black"
+                self.window.flip()
+                self.wait(self.config["recall_duration"])
+
+    def draw_choice_buttons(self, language: str) -> None:
+        old_label, new_label = RESPONSE_LABELS[language]
+        for x, label in ((-0.48, old_label), (0.48, new_label)):
+            button = visual.Rect(self.window, width=0.68, height=0.22, pos=(x, -0.36), lineColor="#A8B3C0", fillColor="#18222E", units="height")
+            button.draw()
+            visual.TextStim(self.window, text=label, color="white", height=0.045, pos=(x, -0.36), units="height").draw()
+
+    @staticmethod
+    def button_hit(position: tuple[float, float], x: float) -> bool:
+        return abs(position[0] - x) <= 0.34 and abs(position[1] + 0.36) <= 0.11
+
+    def get_response(self, language: str) -> tuple[str, float]:
+        timer = core.Clock()
+        self.mouse.clickReset()
+        while True:
+            self.check_escape()
+            keys = event.getKeys(keyList=["left", "right", "1", "2"])
+            if keys:
+                return ("old" if keys[-1] in ("left", "1") else "new", timer.getTime())
+            buttons, times = self.mouse.getPressed(getTime=True)
+            if buttons[0]:
+                pos = self.mouse.getPos()
+                if self.button_hit(pos, -0.48):
+                    return "old", times[0] if times and times[0] is not None else timer.getTime()
+                if self.button_hit(pos, 0.48):
+                    return "new", times[0] if times and times[0] is not None else timer.getTime()
+            core.wait(0.005)
+
+    def present_recognition(self, assigned: dict[str, list[dict[str, Any]]]) -> None:
+        for language_order, language in enumerate(self.languages, start=1):
+            if language not in assigned:
+                continue
+            for list_position, item in enumerate(assigned[language], start=1):
+                self.fixation()
+                data = item[language]
+                for trial_position, word in enumerate(data["recognition"], start=1):
+                    self.show_text(word, height=0.09, pos=(0, 0.12))
+                    self.draw_choice_buttons(language)
+                    self.window.flip()
+                    response, rt = self.get_response(language)
+                    is_old, item_type = classify_recognition(word, data)
+                    self.session["responses"].append({
+                        "participant_id": self.participant_id,
+                        "experiment_id": self.session["metadata"]["experiment_id"],
+                        "started_at": self.session["metadata"]["started_at"],
+                        "language": language,
+                        "language_order": language_order,
+                        "wordlist_id": item["id"],
+                        "wordlist_position": list_position,
+                        "trial_position": trial_position,
+                        "word": word,
+                        "response": response,
+                        "response_label": RESPONSE_LABELS[language][0 if response == "old" else 1],
+                        "is_old": is_old,
+                        "item_type": item_type,
+                        "reaction_time_seconds": round(rt, 6),
+                        "answered_at": datetime.now().astimezone().isoformat(timespec="milliseconds"),
+                    })
+                    assert self.writer is not None
+                    self.writer.save()
+                    self.window.color = "black"
+                    self.window.flip()
+                    self.wait(self.config["inter_word_interval"])
+
+    def show_instructions(self, language: str) -> None:
+        event.clearEvents()
+        text = self.instructions[language]
+        while True:
+            self.window.color = "black"
+            self.show_text(f"{LANGUAGES[language]} · Instructions", height=0.055, pos=(0, 0.28), color="#A9C7E8")
+            self.show_text(text, height=0.045, pos=(0, 0.02))
+            self.show_text("START", height=0.05, pos=(0, -0.34), color="#8FD3B8")
+            self.show_text("Click START or press Enter", height=0.028, pos=(0, -0.43), color="#A8B3C0")
+            self.window.flip()
+            self.check_escape()
+            keys = event.getKeys(keyList=["return", "space"])
+            if keys:
+                return
+            buttons = self.mouse.getPressed()
+            mouse_pos = self.mouse.getPos()
+            if buttons[0] and abs(mouse_pos[0]) < 0.35 and abs(mouse_pos[1] + 0.34) < 0.1:
+                self.mouse.clickReset()
+                return
+            core.wait(0.01)
+
+    def show_rest(self) -> None:
+        self.window.color = "black"
+        self.window.flip()
+        self.wait(self.config["rest_duration"])
+
+    def run(self) -> tuple[Path, Path]:
+        started = datetime.now().astimezone()
+        shuffled = list(self.wordlists)
+        random.SystemRandom().shuffle(shuffled)
+        count = len(shuffled) // 2
+        assigned = {self.languages[0]: shuffled[:count], self.languages[1]: shuffled[count:]}
+        self.session = {
+            "metadata": {
+                "experiment_id": started.strftime("DRM-%Y%m%dT%H%M%S%z"),
+                "participant_id": self.participant_id,
+                "started_at": started.isoformat(timespec="seconds"),
+                "ended_at": None,
+                "status": "in_progress",
+                "languages": self.languages,
+                "language_order": [LANGUAGES[x] for x in self.languages],
+                "wordlists_per_language": count,
+                "wordlist_assignment": {language: [item["id"] for item in items] for language, items in assigned.items()},
+                "presentation_order": [
+                    {"language": language, "wordlist_ids": [item["id"] for item in assigned[language]]}
+                    for language in self.languages
+                ],
+                "configuration": self.config,
+                "source_files": {"wordlists": WORDLISTS_FILE.name, "instructions": INSTRUCTIONS_FILE.name, "configuration": CONFIG_FILE.name},
+                "random_seed": None,
+            },
+            "responses": [],
+        }
+        output = (APP_DIR / self.config["output_directory"]).resolve()
+        self.writer = ResultWriter(output, self.participant_id, self.session)
+        self.window = visual.Window(fullscr=True, color="black", units="height", allowGUI=False, monitor="testMonitor", colorSpace="rgb")
+        self.mouse = event.Mouse(win=self.window, visible=True)
+        try:
+            for index, language in enumerate(self.languages):
+                self.show_instructions(language)
+                self.present_study({language: assigned[language]})
+                self.present_recognition({language: assigned[language]})
+                if index == 0:
+                    self.show_rest()
+            self.session["metadata"]["status"] = "completed"
+            return self.finish()
+        except KeyboardInterrupt:
+            self.session["metadata"]["status"] = "aborted"
+            self.session["metadata"]["abort_reason"] = "Escape pressed by experimenter."
+            self.finish()
+            raise
+        except Exception:
+            self.session["metadata"]["status"] = "error"
+            self.session["metadata"]["error"] = traceback.format_exc()
+            self.finish()
+            raise
+        finally:
+            if self.window is not None:
+                self.window.close()
+
+    def finish(self) -> tuple[Path, Path]:
+        self.session["metadata"]["ended_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
+        assert self.writer is not None
+        self.writer.save()
+        return self.writer.json_path, self.writer.csv_path
+
+
+class SetupScreen:
+    def __init__(self, root: tk.Tk):
+        self.root = root
+        self.root.title("DRM · Experiment setup")
+        self.root.geometry("760x610")
+        self.root.minsize(700, 570)
+        self.root.configure(bg="#F3F5F7")
+        self.config: dict[str, Any] | None = None
+        self.wordlists: list[dict[str, Any]] = []
+        self.instructions: dict[str, str] = {}
+        self._style()
+        self._build()
+        self._load_inputs()
+
+    def _style(self) -> None:
+        style = ttk.Style()
+        style.theme_use("clam")
+        style.configure("TFrame", background="#F3F5F7")
+        style.configure("Card.TFrame", background="#FFFFFF")
+        style.configure("TLabel", background="#F3F5F7", foreground="#243243", font=("Segoe UI", 10))
+        style.configure("Title.TLabel", font=("Segoe UI", 23, "bold"), foreground="#142334")
+        style.configure("Subtitle.TLabel", foreground="#647386", font=("Segoe UI", 10))
+        style.configure("Section.TLabel", background="#FFFFFF", font=("Segoe UI", 11, "bold"), foreground="#243243")
+        style.configure("CardLabel.TLabel", background="#FFFFFF", foreground="#556476", font=("Segoe UI", 9))
+        style.configure("TEntry", padding=9, fieldbackground="#FFFFFF")
+        style.configure("TCombobox", padding=8, fieldbackground="#FFFFFF")
+        style.configure("Accent.TButton", background="#2457A6", foreground="white", font=("Segoe UI", 10, "bold"), padding=(18, 10), borderwidth=0)
+        style.map("Accent.TButton", background=[("active", "#1B4587"), ("disabled", "#97A9C2")])
+        style.configure("Status.TLabel", foreground="#577087", font=("Segoe UI", 9))
+
+    def _build(self) -> None:
+        outer = ttk.Frame(self.root, padding=(38, 30, 38, 24))
+        outer.pack(fill="both", expand=True)
+        ttk.Label(outer, text="DRM Memory Experiment", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(outer, text="Configure a two-language recognition session", style="Subtitle.TLabel").pack(anchor="w", pady=(4, 18))
+
+        card = ttk.Frame(outer, style="Card.TFrame", padding=22)
+        card.pack(fill="x")
+        ttk.Label(card, text="SESSION", style="Section.TLabel").grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 14))
+        ttk.Label(card, text="Participant ID", style="CardLabel.TLabel").grid(row=1, column=0, sticky="w", pady=(0, 5))
+        self.participant = ttk.Entry(card, width=33)
+        self.participant.grid(row=2, column=0, sticky="ew", padx=(0, 18), pady=(0, 14))
+        ttk.Label(card, text="First language", style="CardLabel.TLabel").grid(row=1, column=1, sticky="w", pady=(0, 5))
+        self.first = ttk.Combobox(card, values=list(LANGUAGES), state="readonly", width=28)
+        self.first.grid(row=2, column=1, sticky="ew", pady=(0, 14))
+        ttk.Label(card, text="Second language", style="CardLabel.TLabel").grid(row=3, column=0, sticky="w", pady=(0, 5))
+        self.second = ttk.Combobox(card, values=list(LANGUAGES), state="readonly", width=28)
+        self.second.grid(row=4, column=0, sticky="ew", padx=(0, 18))
+        ttk.Label(card, text="Order determines which language comes first", style="CardLabel.TLabel").grid(row=4, column=1, sticky="w")
+        card.columnconfigure(0, weight=1)
+        card.columnconfigure(1, weight=1)
+        self.first.set("english")
+        self.second.set("spanish")
+
+        detail = ttk.Frame(outer, style="Card.TFrame", padding=22)
+        detail.pack(fill="x", pady=(14, 14))
+        ttk.Label(detail, text="SESSION DESIGN", style="Section.TLabel").pack(anchor="w")
+        self.summary = ttk.Label(detail, text="Loading wordlists…", style="CardLabel.TLabel", justify="left")
+        self.summary.pack(anchor="w", pady=(9, 0))
+
+        bottom = ttk.Frame(outer)
+        bottom.pack(fill="x", side="bottom")
+        self.status = ttk.Label(bottom, text="", style="Status.TLabel")
+        self.status.pack(side="left", anchor="w")
+        self.start_button = ttk.Button(bottom, text="Start experiment", style="Accent.TButton", command=self._start)
+        self.start_button.pack(side="right")
+
+    def _load_inputs(self) -> None:
+        try:
+            self.config = load_config()
+            self.wordlists = load_json(WORDLISTS_FILE)
+            self.instructions = load_json(INSTRUCTIONS_FILE)
+            validate_inputs(self.wordlists, self.instructions)
+            n = len(self.wordlists) // 2
+            self.summary.configure(text=f"{len(self.wordlists)} wordlists loaded · {n} randomly assigned to each language\n"
+                                         f"Study + recall + recognition per list · {self.config['rest_duration']:g}s between language blocks\n"
+                                         f"Results saved to {self.config['output_directory']}/ (CSV + JSON)")
+            self.status.configure(text=f"Ready · {len(self.wordlists)} lists · configuration loaded")
+        except Exception as exc:
+            self.start_button.state(["disabled"])
+            self.status.configure(text="Input files need attention")
+            messagebox.showerror("Could not load experiment", str(exc), parent=self.root)
+
+    def _start(self) -> None:
+        first, second = self.first.get(), self.second.get()
+        participant_id = self.participant.get().strip()
+        if not participant_id:
+            messagebox.showwarning("Participant ID required", "Enter the participant's ID before starting.", parent=self.root)
+            self.participant.focus_set()
+            return
+        if first == second:
+            messagebox.showwarning("Choose two languages", "The first and second language must be different.", parent=self.root)
+            return
+        if core is None:
+            messagebox.showerror("PsychoPy is required", "Install the dependencies with:  python -m pip install -r requirements.txt", parent=self.root)
+            return
+        self.root.withdraw()
+        try:
+            experiment = Experiment(participant_id, [first, second], self.config, self.wordlists, self.instructions)
+            paths = experiment.run()
+            messagebox.showinfo("Experiment complete", f"Session data saved to:\n{paths[0]}\n{paths[1]}", parent=self.root)
+        except KeyboardInterrupt:
+            messagebox.showinfo("Experiment stopped", "The partial session was saved with status 'aborted'.", parent=self.root)
+        except Exception as exc:
+            messagebox.showerror("Experiment error", f"{exc}\n\nAny recorded responses were saved as a partial session.", parent=self.root)
+        finally:
+            self.root.destroy()
+
+
+def main() -> int:
+    root = tk.Tk()
+    SetupScreen(root)
+    root.mainloop()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

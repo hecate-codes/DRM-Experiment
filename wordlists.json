@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "english": {
+      "critical_lure": "flower",
+      "wordlist": ["tree", "rose", "daisy", "plant", "leaf"],
+      "unrelated": ["column", "social"],
+      "recognition": ["flower", "rose", "daisy", "column", "social"]
+    },
+    "danish": {
+      "critical_lure": "blomst",
+      "wordlist": ["træ", "rose", "tusindfryd", "plante", "blad"],
+      "unrelated": ["søjle", "social"],
+      "recognition": ["blomst", "rose", "tusindfryd", "søjle", "social"]
+    },
+    "spanish": {
+      "critical_lure": "flor",
+      "wordlist": ["árbol", "rosa", "margarita", "planta", "hoja"],
+      "unrelated": ["columna", "social"],
+      "recognition": ["flor", "rosa", "margarita", "columna", "social"]
+    },
+    "polish": {
+      "critical_lure": "kwiat",
+      "wordlist": ["drzewo", "róża", "stokrotka", "roślina", "liść"],
+      "unrelated": ["kolumna", "społeczny"],
+      "recognition": ["kwiat", "róża", "stokrotka", "kolumna", "społeczny"]
+    }
+  },
+  {
+    "id": 2,
+    "english": {
+      "critical_lure": "ocean",
+      "wordlist": ["sea", "wave", "beach", "fish", "island"],
+      "unrelated": ["keyboard", "triangle"],
+      "recognition": ["ocean", "wave", "beach", "keyboard", "triangle"]
+    },
+    "danish": {
+      "critical_lure": "hav",
+      "wordlist": ["sø", "bølge", "strand", "fisk", "ø"],
+      "unrelated": ["tastatur", "trekant"],
+      "recognition": ["hav", "bølge", "strand", "tastatur", "trekant"]
+    },
+    "spanish": {
+      "critical_lure": "océano",
+      "wordlist": ["mar", "ola", "playa", "pez", "isla"],
+      "unrelated": ["teclado", "triángulo"],
+      "recognition": ["océano", "ola", "playa", "teclado", "triángulo"]
+    },
+    "polish": {
+      "critical_lure": "ocean",
+      "wordlist": ["morze", "fala", "plaża", "ryba", "wyspa"],
+      "unrelated": ["klawiatura", "trójkąt"],
+      "recognition": ["ocean", "fala", "plaża", "klawiatura", "trójkąt"]
+    }
+  },
+  {
+    "id": 3,
+    "english": {
+      "critical_lure": "mountain",
+      "wordlist": ["peak", "valley", "rock", "snow", "hiking"],
+      "unrelated": ["pillow", "computer"],
+      "recognition": ["mountain", "valley", "rock", "pillow", "computer"]
+    },
+    "danish": {
+      "critical_lure": "bjerg",
+      "wordlist": ["top", "dal", "klippe", "sne", "vandring"],
+      "unrelated": ["pude", "computer"],
+      "recognition": ["bjerg", "dal", "klippe", "pude", "computer"]
+    },
+    "spanish": {
+      "critical_lure": "montaña",
+      "wordlist": ["cima", "valle", "roca", "nieve", "senderismo"],
+      "unrelated": ["almohada", "computadora"],
+      "recognition": ["montaña", "valle", "roca", "almohada", "computadora"]
+    },
+    "polish": {
+      "critical_lure": "góra",
+      "wordlist": ["szczyt", "dolina", "skała", "śnieg", "wędrówka"],
+      "unrelated": ["poduszka", "komputer"],
+      "recognition": ["góra", "dolina", "skała", "poduszka", "komputer"]
+    }
+  },
+  {
+    "id": 4,
+    "english": {
+      "critical_lure": "kitchen",
+      "wordlist": ["oven", "stove", "plate", "knife", "cooking"],
+      "unrelated": ["garden", "cloud"],
+      "recognition": ["kitchen", "stove", "plate", "garden", "cloud"]
+    },
+    "danish": {
+      "critical_lure": "køkken",
+      "wordlist": ["ovn", "komfur", "tallerken", "kniv", "madlavning"],
+      "unrelated": ["have", "sky"],
+      "recognition": ["køkken", "komfur", "tallerken", "have", "sky"]
+    },
+    "spanish": {
+      "critical_lure": "cocina",
+      "wordlist": ["horno", "estufa", "plato", "cuchillo", "cocinar"],
+      "unrelated": ["jardín", "nube"],
+      "recognition": ["cocina", "estufa", "plato", "jardín", "nube"]
+    },
+    "polish": {
+      "critical_lure": "kuchnia",
+      "wordlist": ["piekarnik", "kuchenka", "talerz", "nóż", "gotowanie"],
+      "unrelated": ["ogród", "chmura"],
+      "recognition": ["kuchnia", "kuchenka", "talerz", "ogród", "chmura"]
+    }
+  },
+  {
+    "id": 5,
+    "english": {
+      "critical_lure": "music",
+      "wordlist": ["song", "melody", "rhythm", "instrument", "concert"],
+      "unrelated": ["bridge", "window"],
+      "recognition": ["music", "melody", "rhythm", "bridge", "window"]
+    },
+    "danish": {
+      "critical_lure": "musik",
+      "wordlist": ["sang", "melodi", "rytme", "instrument", "koncert"],
+      "unrelated": ["bro", "vindue"],
+      "recognition": ["musik", "melodi", "rytme", "bro", "vindue"]
+    },
+    "spanish": {
+      "critical_lure": "música",
+      "wordlist": ["canción", "melodía", "ritmo", "instrumento", "concierto"],
+      "unrelated": ["puente", "ventana"],
+      "recognition": ["música", "melodía", "ritmo", "puente", "ventana"]
+    },
+    "polish": {
+      "critical_lure": "muzyka",
+      "wordlist": ["piosenka", "melodia", "rytm", "instrument", "koncert"],
+      "unrelated": ["most", "okno"],
+      "recognition": ["muzyka", "melodia", "rytm", "most", "okno"]
+    }
+  },
+  {
+    "id": 6,
+    "english": {
+      "critical_lure": "winter",
+      "wordlist": ["snow", "cold", "ice", "coat", "skiing"],
+      "unrelated": ["desert", "pencil"],
+      "recognition": ["winter", "cold", "ice", "desert", "pencil"]
+    },
+    "danish": {
+      "critical_lure": "vinter",
+      "wordlist": ["sne", "kulde", "is", "frakke", "skiløb"],
+      "unrelated": ["ørken", "blyant"],
+      "recognition": ["vinter", "kulde", "is", "ørken", "blyant"]
+    },
+    "spanish": {
+      "critical_lure": "invierno",
+      "wordlist": ["nieve", "frío", "hielo", "abrigo", "esquí"],
+      "unrelated": ["desierto", "lápiz"],
+      "recognition": ["invierno", "frío", "hielo", "desierto", "lápiz"]
+    },
+    "polish": {
+      "critical_lure": "zima",
+      "wordlist": ["śnieg", "zimno", "lód", "płaszcz", "narciarstwo"],
+      "unrelated": ["pustynia", "ołówek"],
+      "recognition": ["zima", "zimno", "lód", "pustynia", "ołówek"]
+    }
+  },
+  {
+    "id": 7,
+    "english": {
+      "critical_lure": "book",
+      "wordlist": ["author", "chapter", "page", "story", "library"],
+      "unrelated": ["bicycle", "orange"],
+      "recognition": ["book", "chapter", "page", "bicycle", "orange"]
+    },
+    "danish": {
+      "critical_lure": "bog",
+      "wordlist": ["forfatter", "kapitel", "side", "historie", "bibliotek"],
+      "unrelated": ["cykel", "appelsin"],
+      "recognition": ["bog", "kapitel", "side", "cykel", "appelsin"]
+    },
+    "spanish": {
+      "critical_lure": "libro",
+      "wordlist": ["autor", "capítulo", "página", "historia", "biblioteca"],
+      "unrelated": ["bicicleta", "naranja"],
+      "recognition": ["libro", "capítulo", "página", "bicicleta", "naranja"]
+    },
+    "polish": {
+      "critical_lure": "książka",
+      "wordlist": ["autor", "rozdział", "strona", "historia", "biblioteka"],
+      "unrelated": ["rower", "pomarańcza"],
+      "recognition": ["książka", "rozdział", "strona", "rower", "pomarańcza"]
+    }
+  },
+  {
+    "id": 8,
+    "english": {
+      "critical_lure": "forest",
+      "wordlist": ["tree", "wood", "animal", "moss", "path"],
+      "unrelated": ["hospital", "clock"],
+      "recognition": ["forest", "wood", "animal", "hospital", "clock"]
+    },
+    "danish": {
+      "critical_lure": "skov",
+      "wordlist": ["træ", "træværk", "dyr", "mos", "sti"],
+      "unrelated": ["hospital", "ur"],
+      "recognition": ["skov", "træværk", "dyr", "hospital", "ur"]
+    },
+    "spanish": {
+      "critical_lure": "bosque",
+      "wordlist": ["árbol", "madera", "animal", "musgo", "sendero"],
+      "unrelated": ["hospital", "reloj"],
+      "recognition": ["bosque", "madera", "animal", "hospital", "reloj"]
+    },
+    "polish": {
+      "critical_lure": "las",
+      "wordlist": ["drzewo", "drewno", "zwierzę", "mech", "ścieżka"],
+      "unrelated": ["szpital", "zegar"],
+      "recognition": ["las", "drewno", "zwierzę", "szpital", "zegar"]
+    }
+  },
+  {
+    "id": 9,
+    "english": {
+      "critical_lure": "city",
+      "wordlist": ["street", "building", "park", "traffic", "subway"],
+      "unrelated": ["candle", "elephant"],
+      "recognition": ["city", "building", "park", "candle", "elephant"]
+    },
+    "danish": {
+      "critical_lure": "by",
+      "wordlist": ["gade", "bygning", "park", "trafik", "metro"],
+      "unrelated": ["lys", "elefant"],
+      "recognition": ["by", "bygning", "park", "lys", "elefant"]
+    },
+    "spanish": {
+      "critical_lure": "ciudad",
+      "wordlist": ["calle", "edificio", "parque", "tráfico", "metro"],
+      "unrelated": ["vela", "elefante"],
+      "recognition": ["ciudad", "edificio", "parque", "vela", "elefante"]
+    },
+    "polish": {
+      "critical_lure": "miasto",
+      "wordlist": ["ulica", "budynek", "park", "ruch", "metro"],
+      "unrelated": ["świeca", "słoń"],
+      "recognition": ["miasto", "budynek", "park", "świeca", "słoń"]
+    }
+  }, 
+  {
+    "id": 10,
+    "english": {
+      "critical_lure": "city",
+      "wordlist": ["street", "building", "park", "traffic", "subway"],
+      "unrelated": ["candle", "elephant"],
+      "recognition": ["city", "building", "park", "candle", "elephant"]
+    },
+    "danish": {
+      "critical_lure": "by",
+      "wordlist": ["gade", "bygning", "park", "trafik", "metro"],
+      "unrelated": ["lys", "elefant"],
+      "recognition": ["by", "bygning", "park", "lys", "elefant"]
+    },
+    "spanish": {
+      "critical_lure": "ciudad",
+      "wordlist": ["calle", "edificio", "parque", "tráfico", "metro"],
+      "unrelated": ["vela", "elefante"],
+      "recognition": ["ciudad", "edificio", "parque", "vela", "elefante"]
+    },
+    "polish": {
+      "critical_lure": "miasto",
+      "wordlist": ["ulica", "budynek", "park", "ruch", "metro"],
+      "unrelated": ["świeca", "słoń"],
+      "recognition": ["miasto", "budynek", "park", "świeca", "słoń"]
+    }
+  }
+]
