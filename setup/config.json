@@ -1,8 +1,27 @@
 {
-  "fixation_duration": 1.0,
-  "word_duration": 1.5,
+  "fixation_duration": 4,
+  "list_label_duration": 1.5,
+  "word_duration": 3,
   "inter_word_interval": 0.5,
-  "recall_duration": 20.0,
+  "recall_duration": 5.0,
+
   "rest_duration": 120.0,
-  "output_directory": "data"
+  
+  "button_feedback_duration": 0.12,
+  "timing_poll_interval": 0.02,
+  "input_poll_interval": 0.01,
+  "output_directory": "data",
+
+  "_comments": {
+    "fixation_duration": "Seconds to show the study-list intro screen with both the List number and fixation cross.",
+    "list_label_duration": "Seconds to show the List number before each recognition list; no fixation cross is shown in recognition.",
+    "word_duration": "Seconds to show each study word.",
+    "inter_word_interval": "Seconds of black screen between study words.",
+    "recall_duration": "Seconds to show the localized recall prompt after each study list.",
+    "rest_duration": "Seconds the rest screen remains visible between the two language blocks; its message shows this duration.",
+    "button_feedback_duration": "Seconds the clicked recognition button shows its pressed state.",
+    "timing_poll_interval": "Internal polling step, in seconds, used during timed experiment phases.",
+    "input_poll_interval": "Internal polling step, in seconds, while waiting for Start on the instruction screen.",
+    "output_directory": "Folder for result files, relative to the project folder unless an absolute path is supplied."
+  }
 }

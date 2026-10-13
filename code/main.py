@@ -12,7 +12,7 @@ import random
 import re
 import sys
 import traceback
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -25,10 +25,12 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 
-APP_DIR = Path(__file__).resolve().parent
-WORDLISTS_FILE = APP_DIR / "wordlists.json"
-INSTRUCTIONS_FILE = APP_DIR / "instructions.json"
-CONFIG_FILE = APP_DIR / "config.json"
+CODE_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = CODE_DIR.parent
+SETUP_DIR = PROJECT_DIR / "setup"
+WORDLISTS_FILE = SETUP_DIR / "wordlists.json"
+INSTRUCTIONS_FILE = SETUP_DIR / "instructions.json"
+CONFIG_FILE = SETUP_DIR / "config.json"
 LANGUAGES = {
     "english": "English",
     "danish": "Danish",
@@ -56,18 +58,33 @@ def load_json(path: Path) -> Any:
 def load_config() -> dict[str, Any]:
     defaults = {
         "fixation_duration": 1.0,
+        "list_label_duration": 1.0,
         "word_duration": 1.5,
         "inter_word_interval": 0.5,
         "recall_duration": 20.0,
         "rest_duration": 120.0,
+        "button_feedback_duration": 0.12,
+        "timing_poll_interval": 0.02,
+        "input_poll_interval": 0.01,
         "output_directory": "data",
     }
     if CONFIG_FILE.exists():
         loaded = load_json(CONFIG_FILE)
         if not isinstance(loaded, dict):
             raise ValueError("config.json must contain a JSON object.")
+        # JSON has no comment syntax. Keep explanatory text in a reserved field
+        # and exclude it from the experiment settings passed to the session.
+        loaded.pop("_comments", None)
+        # Older configs included a recognition blank interval; recognition now
+        # advances directly to the next word after each response.
+        loaded.pop("recognition_inter_trial_interval", None)
         defaults.update(loaded)
-    for key in ("fixation_duration", "word_duration", "inter_word_interval", "recall_duration", "rest_duration"):
+    duration_keys = (
+        "fixation_duration", "list_label_duration", "word_duration", "inter_word_interval",
+        "recall_duration", "rest_duration",
+        "button_feedback_duration", "timing_poll_interval", "input_poll_interval",
+    )
+    for key in duration_keys:
         try:
             defaults[key] = float(defaults[key])
         except (TypeError, ValueError) as exc:
@@ -76,6 +93,9 @@ def load_config() -> dict[str, Any]:
             raise ValueError(f"{key} in config.json cannot be negative.")
     if defaults["word_duration"] <= 0:
         raise ValueError("word_duration must be greater than zero.")
+    for key in ("timing_poll_interval", "input_poll_interval"):
+        if defaults[key] <= 0:
+            raise ValueError(f"{key} in config.json must be greater than zero.")
     return defaults
 
 
@@ -95,8 +115,11 @@ def validate_inputs(wordlists: Any, instructions: Any) -> None:
     if not isinstance(instructions, dict):
         raise ValueError("instructions.json must contain an object keyed by language.")
     for language in LANGUAGES:
-        if not instructions.get(language):
+        if not isinstance(instructions.get(language), str) or not instructions[language].strip():
             raise ValueError(f"instructions.json is missing instructions for {language}.")
+    prompts = instructions.get("recall_prompt")
+    if not isinstance(prompts, dict) or any(not isinstance(prompts.get(language), str) or not prompts[language].strip() for language in LANGUAGES):
+        raise ValueError("instructions.json must include a recall_prompt for all four languages.")
     ids: set[str] = set()
     for item in wordlists:
         if not isinstance(item, dict) or "id" not in item:
@@ -159,26 +182,38 @@ class Experiment:
         deadline = core.getTime() + seconds
         while core.getTime() < deadline:
             self.check_escape()
-            core.wait(min(0.02, max(0, deadline - core.getTime())))
+            core.wait(min(self.config["timing_poll_interval"], max(0, deadline - core.getTime())))
 
     def show_text(self, text: str, height: float = 0.06, pos: tuple[float, float] = (0, 0), color: str = "white") -> visual.TextStim:
         stimulus = visual.TextStim(self.window, text=text, color=color, height=height, pos=pos, wrapWidth=1.45, units="height")
         stimulus.draw()
         return stimulus
 
-    def fixation(self) -> None:
+    def show_study_list_intro(self, list_position: int) -> None:
         self.window.color = "black"
-        self.window.flip()
-        self.show_text("+", height=0.09)
+        self.show_text(f"List {list_position}", height=0.06, pos=(0, 0.3), color="#A9C7E8")
+        self.show_text("+", height=0.09, pos=(0, 0))
         self.window.flip()
         self.wait(self.config["fixation_duration"])
+
+    def show_list_label(self, list_position: int) -> None:
+        self.window.color = "black"
+        self.show_text(f"List {list_position}", height=0.06, color="#A9C7E8")
+        self.window.flip()
+        self.wait(self.config["list_label_duration"])
+
+    def show_recall_prompt(self, language: str) -> None:
+        self.window.color = "black"
+        self.show_text(self.instructions["recall_prompt"][language], height=0.045, color="white")
+        self.window.flip()
+        self.wait(self.config["recall_duration"])
 
     def present_study(self, assigned: dict[str, list[dict[str, Any]]]) -> None:
         for language_order, language in enumerate(self.languages, start=1):
             if language not in assigned:
                 continue
             for list_position, item in enumerate(assigned[language], start=1):
-                self.fixation()
+                self.show_study_list_intro(list_position)
                 for word in item[language]["wordlist"]:
                     self.show_text(word, height=0.09)
                     self.window.flip()
@@ -188,47 +223,64 @@ class Experiment:
                     self.wait(self.config["inter_word_interval"])
                 self.window.color = "black"
                 self.window.flip()
-                self.wait(self.config["recall_duration"])
+                self.show_recall_prompt(language)
 
-    def draw_choice_buttons(self, language: str) -> None:
+    def draw_choice_buttons(self, language: str, mouse_pos: tuple[float, float], pressed: str | None = None) -> None:
         old_label, new_label = RESPONSE_LABELS[language]
-        for x, label in ((-0.48, old_label), (0.48, new_label)):
-            button = visual.Rect(self.window, width=0.68, height=0.22, pos=(x, -0.36), lineColor="#A8B3C0", fillColor="#18222E", units="height")
-            button.draw()
-            visual.TextStim(self.window, text=label, color="white", height=0.045, pos=(x, -0.36), units="height").draw()
+        for x, label, choice in ((-0.53, old_label, "old"), (0.53, new_label, "new")):
+            hovered = self.button_hit(mouse_pos, x)
+            if pressed == choice:
+                fill, outline = "#14543E", "#8FE0B8"
+            elif hovered:
+                fill, outline = ("#2457A6" if choice == "old" else "#267557"), "#FFFFFF"
+            else:
+                fill, outline = ("#172A40" if choice == "old" else "#17382F"), ("#6E93C0" if choice == "old" else "#72A78F")
+            # A subtle offset panel gives the controls depth while keeping them clear on black.
+            visual.Rect(self.window, width=0.66, height=0.17, pos=(x, -0.291), lineColor="#000000", fillColor="#080D13", units="height").draw()
+            visual.Rect(self.window, width=0.66, height=0.17, pos=(x, -0.275), lineColor=outline, lineWidth=1.5, fillColor=fill, units="height").draw()
+            visual.TextStim(self.window, text=label, color="white", height=0.04, bold=True, pos=(x, -0.275), units="height").draw()
 
     @staticmethod
     def button_hit(position: tuple[float, float], x: float) -> bool:
-        return abs(position[0] - x) <= 0.34 and abs(position[1] + 0.36) <= 0.11
+        return abs(position[0] - x) <= 0.33 and abs(position[1] + 0.275) <= 0.085
 
     def get_response(self, language: str) -> tuple[str, float]:
         timer = core.Clock()
         self.mouse.clickReset()
+        word_stimulus = visual.TextStim(self.window, text=self.current_word, color="white", height=0.09, pos=(0, 0.12), wrapWidth=1.45, units="height")
         while True:
             self.check_escape()
             keys = event.getKeys(keyList=["left", "right", "1", "2"])
             if keys:
                 return ("old" if keys[-1] in ("left", "1") else "new", timer.getTime())
             buttons, times = self.mouse.getPressed(getTime=True)
+            pos = self.mouse.getPos()
+            clicked_choice = None
             if buttons[0]:
-                pos = self.mouse.getPos()
-                if self.button_hit(pos, -0.48):
-                    return "old", times[0] if times and times[0] is not None else timer.getTime()
-                if self.button_hit(pos, 0.48):
-                    return "new", times[0] if times and times[0] is not None else timer.getTime()
-            core.wait(0.005)
+                if self.button_hit(pos, -0.53):
+                    clicked_choice = "old"
+                elif self.button_hit(pos, 0.53):
+                    clicked_choice = "new"
+                if clicked_choice:
+                    rt = times[0] if times and times[0] is not None else timer.getTime()
+                    word_stimulus.draw()
+                    self.draw_choice_buttons(language, pos, pressed=clicked_choice)
+                    self.window.flip()
+                    core.wait(self.config["button_feedback_duration"])
+                    return clicked_choice, rt
+            word_stimulus.draw()
+            self.draw_choice_buttons(language, pos)
+            self.window.flip()
 
     def present_recognition(self, assigned: dict[str, list[dict[str, Any]]]) -> None:
         for language_order, language in enumerate(self.languages, start=1):
             if language not in assigned:
                 continue
             for list_position, item in enumerate(assigned[language], start=1):
-                self.fixation()
+                self.show_list_label(list_position)
                 data = item[language]
                 for trial_position, word in enumerate(data["recognition"], start=1):
-                    self.show_text(word, height=0.09, pos=(0, 0.12))
-                    self.draw_choice_buttons(language)
-                    self.window.flip()
+                    self.current_word = word
                     response, rt = self.get_response(language)
                     is_old, item_type = classify_recognition(word, data)
                     self.session["responses"].append({
@@ -250,9 +302,6 @@ class Experiment:
                     })
                     assert self.writer is not None
                     self.writer.save()
-                    self.window.color = "black"
-                    self.window.flip()
-                    self.wait(self.config["inter_word_interval"])
 
     def show_instructions(self, language: str) -> None:
         event.clearEvents()
@@ -273,12 +322,18 @@ class Experiment:
             if buttons[0] and abs(mouse_pos[0]) < 0.35 and abs(mouse_pos[1] + 0.34) < 0.1:
                 self.mouse.clickReset()
                 return
-            core.wait(0.01)
+            core.wait(self.config["input_poll_interval"])
 
     def show_rest(self) -> None:
         self.window.color = "black"
+        rest_seconds = self.config["rest_duration"]
+        if rest_seconds >= 60 and rest_seconds % 60 == 0:
+            amount = f"{int(rest_seconds // 60)} minute" + ("s" if rest_seconds != 60 else "")
+        else:
+            amount = f"{rest_seconds:g} seconds"
+        self.show_text(f"You can rest now for {amount}.", height=0.05, color="#A9C7E8")
         self.window.flip()
-        self.wait(self.config["rest_duration"])
+        self.wait(rest_seconds)
 
     def run(self) -> tuple[Path, Path]:
         started = datetime.now().astimezone()
@@ -302,12 +357,16 @@ class Experiment:
                     for language in self.languages
                 ],
                 "configuration": self.config,
-                "source_files": {"wordlists": WORDLISTS_FILE.name, "instructions": INSTRUCTIONS_FILE.name, "configuration": CONFIG_FILE.name},
+                "source_files": {
+                    "wordlists": str(WORDLISTS_FILE.relative_to(PROJECT_DIR)),
+                    "instructions": str(INSTRUCTIONS_FILE.relative_to(PROJECT_DIR)),
+                    "configuration": str(CONFIG_FILE.relative_to(PROJECT_DIR)),
+                },
                 "random_seed": None,
             },
             "responses": [],
         }
-        output = (APP_DIR / self.config["output_directory"]).resolve()
+        output = (PROJECT_DIR / self.config["output_directory"]).resolve()
         self.writer = ResultWriter(output, self.participant_id, self.session)
         self.window = visual.Window(fullscr=True, color="black", units="height", allowGUI=False, monitor="testMonitor", colorSpace="rgb")
         self.mouse = event.Mouse(win=self.window, visible=True)

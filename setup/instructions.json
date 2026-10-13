@@ -2,5 +2,11 @@
     "english": "This are the instructions for the experiment.",
     "danish": "Dette er instruktionerne til eksperimentet.",
     "spanish": "Estas son las instrucciones para el experimento.",
-    "polish": "To są instrukcje do eksperymentu."
+    "polish": "To są instrukcje do eksperymentu.",
+    "recall_prompt": {
+        "english": "Try to recall the words you just saw.",
+        "danish": "Prøv at huske de ord, du lige har set.",
+        "spanish": "Intenta recordar las palabras que acabas de ver.",
+        "polish": "Spróbuj przypomnieć sobie słowa, które właśnie się pojawiły."
+    }
 }
