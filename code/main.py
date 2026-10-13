@@ -48,6 +48,9 @@ CSV_FIELDS = [
     "wordlist_id", "wordlist_position", "trial_position", "word", "response",
     "response_label", "is_old", "item_type", "reaction_time_seconds", "answered_at",
 ]
+BUTTON_CENTER_Y = -0.1
+BUTTON_HEIGHT = 0.17
+BUTTON_SHADOW_OFFSET = 0.016
 
 
 def load_json(path: Path) -> Any:
@@ -236,17 +239,20 @@ class Experiment:
             else:
                 fill, outline = ("#172A40" if choice == "old" else "#17382F"), ("#6E93C0" if choice == "old" else "#72A78F")
             # A subtle offset panel gives the controls depth while keeping them clear on black.
-            visual.Rect(self.window, width=0.66, height=0.17, pos=(x, -0.291), lineColor="#000000", fillColor="#080D13", units="height").draw()
-            visual.Rect(self.window, width=0.66, height=0.17, pos=(x, -0.275), lineColor=outline, lineWidth=1.5, fillColor=fill, units="height").draw()
-            visual.TextStim(self.window, text=label, color="white", height=0.04, bold=True, pos=(x, -0.275), units="height").draw()
+            visual.Rect(self.window, width=0.66, height=BUTTON_HEIGHT, pos=(x, BUTTON_CENTER_Y - BUTTON_SHADOW_OFFSET), lineColor="#000000", fillColor="#080D13", units="height").draw()
+            visual.Rect(self.window, width=0.66, height=BUTTON_HEIGHT, pos=(x, BUTTON_CENTER_Y), lineColor=outline, lineWidth=1.5, fillColor=fill, units="height").draw()
+            visual.TextStim(self.window, text=label, color="white", height=0.04, bold=True, pos=(x, BUTTON_CENTER_Y), units="height").draw()
 
     @staticmethod
     def button_hit(position: tuple[float, float], x: float) -> bool:
-        return abs(position[0] - x) <= 0.33 and abs(position[1] + 0.275) <= 0.085
+        return abs(position[0] - x) <= 0.33 and abs(position[1] - BUTTON_CENTER_Y) <= BUTTON_HEIGHT / 2
 
     def get_response(self, language: str) -> tuple[str, float]:
         timer = core.Clock()
         self.mouse.clickReset()
+        # A click can still be held when the next trial starts. Only accept a
+        # fresh press edge so that one physical click can answer one word.
+        mouse_was_down = bool(self.mouse.getPressed()[0])
         word_stimulus = visual.TextStim(self.window, text=self.current_word, color="white", height=0.09, pos=(0, 0.12), wrapWidth=1.45, units="height")
         while True:
             self.check_escape()
@@ -256,7 +262,10 @@ class Experiment:
             buttons, times = self.mouse.getPressed(getTime=True)
             pos = self.mouse.getPos()
             clicked_choice = None
-            if buttons[0]:
+            mouse_is_down = bool(buttons[0])
+            new_mouse_press = mouse_is_down and not mouse_was_down
+            mouse_was_down = mouse_is_down
+            if new_mouse_press:
                 if self.button_hit(pos, -0.53):
                     clicked_choice = "old"
                 elif self.button_hit(pos, 0.53):

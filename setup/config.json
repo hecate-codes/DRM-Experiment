@@ -5,7 +5,7 @@
   "inter_word_interval": 0.5,
   "recall_duration": 5.0,
 
-  "rest_duration": 120.0,
+  "rest_duration": 10.0,
   
   "button_feedback_duration": 0.12,
   "timing_poll_interval": 0.02,
