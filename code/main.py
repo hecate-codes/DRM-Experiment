@@ -1,9 +1,3 @@
-"""A two-language Deese-Roediger-McDermott recognition experiment.
-
-Run with: python main.py
-Requires PsychoPy for stimulus presentation. The setup screen uses Tkinter.
-"""
-
 from __future__ import annotations
 
 import csv
@@ -46,7 +40,7 @@ RESPONSE_LABELS = {
 CSV_FIELDS = [
     "participant_id", "experiment_id", "started_at", "language", "language_order",
     "wordlist_id", "wordlist_position", "trial_position", "word", "response",
-    "response_label", "is_old", "item_type", "reaction_time_seconds", "answered_at",
+    "is_old", "item_type", "reaction_time_seconds", "answered_at",
 ]
 BUTTON_CENTER_Y = -0.1
 BUTTON_HEIGHT = 0.17
@@ -288,7 +282,9 @@ class Experiment:
             for list_position, item in enumerate(assigned[language], start=1):
                 self.show_list_label(list_position)
                 data = item[language]
-                for trial_position, word in enumerate(data["recognition"], start=1):
+                recognition_words = list(data["recognition"])
+                random.SystemRandom().shuffle(recognition_words)
+                for trial_position, word in enumerate(recognition_words, start=1):
                     self.current_word = word
                     response, rt = self.get_response(language)
                     is_old, item_type = classify_recognition(word, data)

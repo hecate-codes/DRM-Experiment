@@ -9,7 +9,7 @@ A desktop experiment interface for comparing recognition memory in two languages
 3. From the project folder, run `python code/main.py`. Paths are resolved relative to the script, so it can also be launched from another working directory.
 4. Enter a participant ID and select the first and second language. Their order is the order of the two experiment blocks.
 
-The participant sees the instructions for each language before that language's block. Each block presents all assigned study lists (fixation, sequential words, recall interval) and then their recognition lists in the same order. After the first language's recognition phase, a black rest screen displays the remaining rest duration.
+The participant sees the instructions for each language before that language's block. Each block presents all assigned study lists (fixation, sequential words, recall interval) and then their recognition lists in the same order. Recognition words are shuffled independently within each list, and recorded trial positions preserve the presented order. After the first language's recognition phase, a black rest screen displays the remaining rest duration.
 
 ## Input files
 
@@ -32,6 +32,6 @@ Edit `setup/config.json` to set durations in seconds. Its `_comments` field desc
 - `input_poll_interval`: internal polling step while waiting on the instruction screen for Start.
 - `output_directory`: folder for result files, relative to the project folder unless an absolute path is supplied.
 
-The app writes a participant-and-timestamp-named CSV and JSON file to the output directory. Both are updated after each recognition response, so an interrupted session retains collected responses. CSV has one row per recognition trial, including the canonical response (`old` / `new`), localized button label, item type, truth status, and reaction time. JSON additionally stores session metadata and exact list assignments. Escape stops the session and marks the output `aborted`.
+The app writes a participant-and-timestamp-named CSV and JSON file to the output directory. Both are updated after each recognition response, so an interrupted session retains collected responses. CSV has one row per recognition trial, including the canonical response (`old` / `new`), item type, truth status, and reaction time. JSON additionally stores session metadata, exact list assignments, and localized button labels. Escape stops the session and marks the output `aborted`.
 
 Recognition responses can be made with the on-screen buttons or the left/right arrow keys (left = old, right = new); `1` and `2` also map to old and new.
