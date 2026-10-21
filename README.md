@@ -7,9 +7,9 @@ A desktop experiment interface for comparing recognition memory in two languages
 1. Install Python 3.10 or later and PsychoPy (the `requirements.txt` entry is provided for pip-based environments; PsychoPy's standalone distribution is also suitable).
 2. Keep the project layout: `code/main.py`, `setup/wordlists.json`, `setup/instructions.json`, and `setup/config.json`.
 3. From the project folder, run `python code/main.py`. Paths are resolved relative to the script, so it can also be launched from another working directory.
-4. Enter a participant ID and select the first and second language. Their order is the order of the two experiment blocks.
+4. Enter a participant ID, select the first and second language, and choose an experiment version. Their order is the order of the two experiment blocks.
 
-The participant sees the instructions for each language before that language's block. Each block presents all assigned study lists (fixation, sequential words, recall interval) and then their recognition lists in the same order. Recognition words are shuffled independently within each list, and recorded trial positions preserve the presented order. After the first language's recognition phase, a black rest screen displays the remaining rest duration.
+The participant sees the instructions for each language before that language's block. Version 1 presents study words one by one. Version 2 presents all words in each study list together for the configured `wordlist_duration`. Both versions then use the same recall interval and one-at-a-time recognition task. Each block presents all assigned study lists and then their recognition lists in the same order. Recognition words are shuffled independently within each list, and recorded trial positions preserve the presented order. After the first language's recognition phase, a black rest screen displays the remaining rest duration.
 
 ## Input files
 
@@ -25,6 +25,7 @@ Edit `setup/config.json` to set durations in seconds. Its `_comments` field desc
 - `list_label_duration`: display time for each recognition list label, without a fixation cross.
 - `word_duration`: study-word display duration.
 - `inter_word_interval`: blank interval between study words.
+- `wordlist_duration`: display duration for the complete study wordlist in Version 2 (default 17.5 seconds, matching the current five-word sequential study phase's total display and blank time).
 - `recall_duration`: time the localized recall prompt remains on the black screen after each study list.
 - `rest_duration`: rest screen duration between the two language blocks (default 120 seconds).
 - `button_feedback_duration`: how long the clicked button's pressed state remains visible.

@@ -58,6 +58,7 @@ def load_config() -> dict[str, Any]:
         "list_label_duration": 1.0,
         "word_duration": 1.5,
         "inter_word_interval": 0.5,
+        "wordlist_duration": 17.5,
         "recall_duration": 20.0,
         "rest_duration": 120.0,
         "button_feedback_duration": 0.12,
@@ -77,7 +78,7 @@ def load_config() -> dict[str, Any]:
         loaded.pop("recognition_inter_trial_interval", None)
         defaults.update(loaded)
     duration_keys = (
-        "fixation_duration", "list_label_duration", "word_duration", "inter_word_interval",
+        "fixation_duration", "list_label_duration", "word_duration", "inter_word_interval", "wordlist_duration",
         "recall_duration", "rest_duration",
         "button_feedback_duration", "timing_poll_interval", "input_poll_interval",
     )
@@ -90,6 +91,8 @@ def load_config() -> dict[str, Any]:
             raise ValueError(f"{key} in config.json cannot be negative.")
     if defaults["word_duration"] <= 0:
         raise ValueError("word_duration must be greater than zero.")
+    if defaults["wordlist_duration"] <= 0:
+        raise ValueError("wordlist_duration must be greater than zero.")
     for key in ("timing_poll_interval", "input_poll_interval"):
         if defaults[key] <= 0:
             raise ValueError(f"{key} in config.json must be greater than zero.")
@@ -160,9 +163,10 @@ class ResultWriter:
 
 
 class Experiment:
-    def __init__(self, participant_id: str, languages: list[str], config: dict[str, Any], wordlists: list[dict[str, Any]], instructions: dict[str, str]):
+    def __init__(self, participant_id: str, languages: list[str], version: int, config: dict[str, Any], wordlists: list[dict[str, Any]], instructions: dict[str, str]):
         self.participant_id = participant_id
         self.languages = languages
+        self.version = version
         self.config = config
         self.wordlists = wordlists
         self.instructions = instructions
@@ -205,19 +209,28 @@ class Experiment:
         self.window.flip()
         self.wait(self.config["recall_duration"])
 
+    def show_study_wordlist(self, words: list[str]) -> None:
+        self.window.color = "black"
+        self.show_text("\n".join(words), height=0.075, color="white")
+        self.window.flip()
+        self.wait(self.config["wordlist_duration"])
+
     def present_study(self, assigned: dict[str, list[dict[str, Any]]]) -> None:
         for language_order, language in enumerate(self.languages, start=1):
             if language not in assigned:
                 continue
             for list_position, item in enumerate(assigned[language], start=1):
                 self.show_study_list_intro(list_position)
-                for word in item[language]["wordlist"]:
-                    self.show_text(word, height=0.09)
-                    self.window.flip()
-                    self.wait(self.config["word_duration"])
-                    self.window.color = "black"
-                    self.window.flip()
-                    self.wait(self.config["inter_word_interval"])
+                if self.version == 2:
+                    self.show_study_wordlist(item[language]["wordlist"])
+                else:
+                    for word in item[language]["wordlist"]:
+                        self.show_text(word, height=0.09)
+                        self.window.flip()
+                        self.wait(self.config["word_duration"])
+                        self.window.color = "black"
+                        self.window.flip()
+                        self.wait(self.config["inter_word_interval"])
                 self.window.color = "black"
                 self.window.flip()
                 self.show_recall_prompt(language)
@@ -353,6 +366,8 @@ class Experiment:
                 "started_at": started.isoformat(timespec="seconds"),
                 "ended_at": None,
                 "status": "in_progress",
+                "experiment_version": self.version,
+                "experiment_version_label": f"Version {self.version}",
                 "languages": self.languages,
                 "language_order": [LANGUAGES[x] for x in self.languages],
                 "wordlists_per_language": count,
@@ -454,10 +469,15 @@ class SetupScreen:
         self.second = ttk.Combobox(card, values=list(LANGUAGES), state="readonly", width=28)
         self.second.grid(row=4, column=0, sticky="ew", padx=(0, 18))
         ttk.Label(card, text="Order determines which language comes first", style="CardLabel.TLabel").grid(row=4, column=1, sticky="w")
+        ttk.Label(card, text="Experiment version", style="CardLabel.TLabel").grid(row=5, column=0, sticky="w", pady=(14, 5))
+        self.version = ttk.Combobox(card, values=("Version 1", "Version 2"), state="readonly", width=28)
+        self.version.grid(row=6, column=0, sticky="ew", padx=(0, 18))
+        ttk.Label(card, text="Version 1: words shown one by one\nVersion 2: full wordlist shown together", style="CardLabel.TLabel").grid(row=6, column=1, sticky="w")
         card.columnconfigure(0, weight=1)
         card.columnconfigure(1, weight=1)
         self.first.set("english")
         self.second.set("spanish")
+        self.version.set("Version 1")
 
         detail = ttk.Frame(outer, style="Card.TFrame", padding=22)
         detail.pack(fill="x", pady=(14, 14))
@@ -481,6 +501,7 @@ class SetupScreen:
             n = len(self.wordlists) // 2
             self.summary.configure(text=f"{len(self.wordlists)} wordlists loaded · {n} randomly assigned to each language\n"
                                          f"Study + recall + recognition per list · {self.config['rest_duration']:g}s between language blocks\n"
+                                         f"Version 2 wordlist display: {self.config['wordlist_duration']:g}s per list\n"
                                          f"Results saved to {self.config['output_directory']}/ (CSV + JSON)")
             self.status.configure(text=f"Ready · {len(self.wordlists)} lists · configuration loaded")
         except Exception as exc:
@@ -503,7 +524,8 @@ class SetupScreen:
             return
         self.root.withdraw()
         try:
-            experiment = Experiment(participant_id, [first, second], self.config, self.wordlists, self.instructions)
+            version = 1 if self.version.get() == "Version 1" else 2
+            experiment = Experiment(participant_id, [first, second], version, self.config, self.wordlists, self.instructions)
             paths = experiment.run()
             messagebox.showinfo("Experiment complete", f"Session data saved to:\n{paths[0]}\n{paths[1]}", parent=self.root)
         except KeyboardInterrupt:

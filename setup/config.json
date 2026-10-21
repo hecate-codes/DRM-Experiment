@@ -3,6 +3,7 @@
   "list_label_duration": 1.5,
   "word_duration": 3,
   "inter_word_interval": 0.5,
+  "wordlist_duration": 17.5,
   "recall_duration": 5.0,
 
   "rest_duration": 10.0,
@@ -17,6 +18,7 @@
     "list_label_duration": "Seconds to show the List number before each recognition list; no fixation cross is shown in recognition.",
     "word_duration": "Seconds to show each study word.",
     "inter_word_interval": "Seconds of black screen between study words.",
+    "wordlist_duration": "Seconds to show all words in a study list together in Version 2.",
     "recall_duration": "Seconds to show the localized recall prompt after each study list.",
     "rest_duration": "Seconds the rest screen remains visible between the two language blocks; its message shows this duration.",
     "button_feedback_duration": "Seconds the clicked recognition button shows its pressed state.",
