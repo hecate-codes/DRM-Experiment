@@ -1,0 +1,2642 @@
+[
+  {
+    "id": 1,
+    "english": {
+      "critical_lure": "window",
+      "wordlist": [
+        "door",
+        "glass",
+        "pane",
+        "shade",
+        "ledge",
+        "sill",
+        "house",
+        "open",
+        "curtain",
+        "frame",
+        "view",
+        "breeze",
+        "sash",
+        "screen",
+        "shutter"
+      ],
+      "unrelated": [
+        "hammer",
+        "suitcase",
+        "balloon"
+      ],
+      "recognition": [
+        "window",
+        "door",
+        "open",
+        "frame",
+        "hammer",
+        "suitcase",
+        "balloon"
+      ]
+    },
+    "danish": {
+      "critical_lure": "vindue",
+      "wordlist": [
+        "dør",
+        "glas",
+        "rude",
+        "skygge",
+        "afsats",
+        "vindueskarm",
+        "hus",
+        "åben",
+        "gardin",
+        "ramme",
+        "udsigt",
+        "brise",
+        "vinduesramme",
+        "net",
+        "skodde"
+      ],
+      "unrelated": [
+        "hammer",
+        "kuffert",
+        "ballon"
+      ],
+      "recognition": [
+        "vindue",
+        "dør",
+        "åben",
+        "ramme",
+        "hammer",
+        "kuffert",
+        "ballon"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "ventana",
+      "wordlist": [
+        "afuera",
+        "quebrar",
+        "vidrio",
+        "claro",
+        "luz",
+        "cortinas",
+        "marco",
+        "cristal",
+        "ver",
+        "madera",
+        "oportunidad",
+        "rayo de luz",
+        "mirar",
+        "sol",
+        "abierto"
+      ],
+      "unrelated": [
+        "martillo",
+        "maleta",
+        "globo"
+      ],
+      "recognition": [
+        "ventana",
+        "afuera",
+        "cristal",
+        "madera",
+        "martillo",
+        "maleta",
+        "globo"
+      ]
+    },
+    "polish": {
+      "critical_lure": "okno",
+      "wordlist": [
+        "drzwi",
+        "szkło",
+        "szyba",
+        "cień",
+        "występ",
+        "parapet",
+        "dom",
+        "otwarty",
+        "zasłona",
+        "rama",
+        "widok",
+        "bryza",
+        "skrzydło okienne",
+        "moskitiera",
+        "okiennica"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "okno",
+        "drzwi",
+        "otwarty",
+        "rama"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "english": {
+      "critical_lure": "smell",
+      "wordlist": [
+        "nose",
+        "breathe",
+        "sniff",
+        "aroma",
+        "hear",
+        "see",
+        "nostril",
+        "whiff",
+        "scent",
+        "reek",
+        "stench",
+        "fragrance",
+        "perfume",
+        "salts",
+        "rose"
+      ],
+      "unrelated": [
+        "pencil",
+        "anchor",
+        "blackboard"
+      ],
+      "recognition": [
+        "smell",
+        "nose",
+        "whiff",
+        "reek",
+        "pencil",
+        "anchor",
+        "blackboard"
+      ]
+    },
+    "danish": {
+      "critical_lure": "lugt",
+      "wordlist": [
+        "næse",
+        "ånde",
+        "snuse",
+        "aroma",
+        "høre",
+        "se",
+        "næsebor",
+        "dufte",
+        "dunst",
+        "stinke",
+        "stank",
+        "duft",
+        "parfume",
+        "salte",
+        "rose"
+      ],
+      "unrelated": [
+        "blyant",
+        "anker",
+        "tavle"
+      ],
+      "recognition": [
+        "lugt",
+        "næse",
+        "dufte",
+        "stinke",
+        "blyant",
+        "anker",
+        "tavle"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "olor",
+      "wordlist": [
+        "nariz",
+        "respirar",
+        "olisqueo",
+        "aroma",
+        "escuchar",
+        "ver",
+        "nasal",
+        "tufo",
+        "esencia",
+        "apestar",
+        "hedor",
+        "fragancia",
+        "perfume",
+        "sales",
+        "rosa"
+      ],
+      "unrelated": [
+        "lápiz",
+        "ancla",
+        "pizarra"
+      ],
+      "recognition": [
+        "olor",
+        "nariz",
+        "tufo",
+        "apestar",
+        "lápiz",
+        "ancla",
+        "pizarra"
+      ]
+    },
+    "polish": {
+      "critical_lure": "zapach",
+      "wordlist": [
+        "nos",
+        "oddychać",
+        "wąchać",
+        "aromat",
+        "słyszeć",
+        "widzieć",
+        "nozdrze",
+        "powiew",
+        "woń",
+        "śmierdzieć",
+        "fetor",
+        "wonność",
+        "perfumy",
+        "sole",
+        "róża"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "zapach",
+        "nos",
+        "powiew",
+        "śmierdzieć"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "english": {
+      "critical_lure": "cold",
+      "wordlist": [
+        "hot",
+        "snow",
+        "warm",
+        "winter",
+        "ice",
+        "wet",
+        "frigid",
+        "chilly",
+        "heat",
+        "weather",
+        "freeze",
+        "air",
+        "shiver",
+        "artic",
+        "frost"
+      ],
+      "unrelated": [
+        "flag",
+        "church",
+        "compass"
+      ],
+      "recognition": [
+        "cold",
+        "hot",
+        "chilly",
+        "weather",
+        "flag",
+        "church",
+        "compass"
+      ]
+    },
+    "danish": {
+      "critical_lure": "kulde",
+      "wordlist": [
+        "varm",
+        "sne",
+        "varm",
+        "vinter",
+        "is",
+        "våd",
+        "iskold",
+        "kølig",
+        "varme",
+        "vejr",
+        "fryse",
+        "luft",
+        "skælve",
+        "arktisk",
+        "frost"
+      ],
+      "unrelated": [
+        "flag",
+        "kirke",
+        "kompas"
+      ],
+      "recognition": [
+        "kulde",
+        "varm",
+        "kølig",
+        "vejr",
+        "flag",
+        "kirke",
+        "kompas"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "frío",
+      "wordlist": [
+        "nieve",
+        "invierno",
+        "abrigo",
+        "hielo",
+        "caliente",
+        "aire",
+        "suéter",
+        "chaqueta",
+        "helado",
+        "viento",
+        "lluvia",
+        "temblar",
+        "diciembre",
+        "chimenea",
+        "resfriado"
+      ],
+      "unrelated": [
+        "bandera",
+        "iglesia",
+        "brújula"
+      ],
+      "recognition": [
+        "frío",
+        "nieve",
+        "chaqueta",
+        "viento",
+        "bandera",
+        "iglesia",
+        "brújula"
+      ]
+    },
+    "polish": {
+      "critical_lure": "zimno",
+      "wordlist": [
+        "gorący",
+        "śnieg",
+        "ciepły",
+        "zima",
+        "lód",
+        "mokry",
+        "lodowaty",
+        "chłodny",
+        "upał",
+        "pogoda",
+        "zamarzać",
+        "powietrze",
+        "drżeć",
+        "arktyczny",
+        "mróz"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "zimno",
+        "gorący",
+        "chłodny",
+        "pogoda"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "english": {
+      "critical_lure": "rough",
+      "wordlist": [
+        "smooth",
+        "bumpy",
+        "road",
+        "tough",
+        "sandpaper",
+        "jagged",
+        "ruddy",
+        "coarse",
+        "uneven",
+        "riders",
+        "rugged",
+        "sand",
+        "boards",
+        "ground",
+        "gravel"
+      ],
+      "unrelated": [
+        "book",
+        "tennis",
+        "factory"
+      ],
+      "recognition": [
+        "rough",
+        "smooth",
+        "coarse",
+        "riders",
+        "book",
+        "tennis",
+        "factory"
+      ]
+    },
+    "danish": {
+      "critical_lure": "ru",
+      "wordlist": [
+        "glat",
+        "ujævn",
+        "vej",
+        "sej",
+        "sandpapir",
+        "takket",
+        "rødmosset",
+        "grov",
+        "ujævn",
+        "barsk",
+        "sand",
+        "brædder",
+        "jord",
+        "grus",
+        "sten"
+      ],
+      "unrelated": [
+        "bog",
+        "tennis",
+        "fabrik"
+      ],
+      "recognition": [
+        "ru",
+        "glat",
+        "grov",
+        "barsk",
+        "bog",
+        "tennis",
+        "fabrik"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "áspero",
+      "wordlist": [
+        "grueso",
+        "rasposo",
+        "tosco",
+        "asfalto",
+        "barba",
+        "grava",
+        "lima",
+        "arena",
+        "ásperamente",
+        "fino",
+        "granito",
+        "lijar",
+        "tocar",
+        "textura",
+        "duro"
+      ],
+      "unrelated": [
+        "libro",
+        "tenis",
+        "fábrica"
+      ],
+      "recognition": [
+        "áspero",
+        "grueso",
+        "arena",
+        "fino",
+        "libro",
+        "tenis",
+        "fábrica"
+      ]
+    },
+    "polish": {
+      "critical_lure": "szorstki",
+      "wordlist": [
+        "gładki",
+        "wyboisty",
+        "droga",
+        "twardy",
+        "papier ścierny",
+        "poszarpany",
+        "rumiany",
+        "chropowaty",
+        "nierówny",
+        "jeźdźcy",
+        "urwisty",
+        "piasek",
+        "deski",
+        "grunt",
+        "żwir"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "szorstki",
+        "gładki",
+        "chropowaty",
+        "jeźdźcy"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "english": {
+      "critical_lure": "cup",
+      "wordlist": [
+        "mug",
+        "saucer",
+        "tea",
+        "measuring",
+        "coaster",
+        "lid",
+        "handle",
+        "coffee",
+        "straw",
+        "goblet",
+        "soup",
+        "stein",
+        "drink",
+        "plastic",
+        "sip"
+      ],
+      "unrelated": [
+        "globe",
+        "school",
+        "harbour"
+      ],
+      "recognition": [
+        "cup",
+        "mug",
+        "coffee",
+        "goblet",
+        "globe",
+        "school",
+        "harbour"
+      ]
+    },
+    "danish": {
+      "critical_lure": "kop",
+      "wordlist": [
+        "krus",
+        "underkop",
+        "te",
+        "måle",
+        "glasbrik",
+        "låg",
+        "håndtag",
+        "kaffe",
+        "sugerør",
+        "pokal",
+        "suppe",
+        "ølkrus",
+        "drik",
+        "plastik",
+        "slurk"
+      ],
+      "unrelated": [
+        "globus",
+        "skole",
+        "havn"
+      ],
+      "recognition": [
+        "kop",
+        "krus",
+        "kaffe",
+        "pokal",
+        "globus",
+        "skole",
+        "havn"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "taza",
+      "wordlist": [
+        "vaso",
+        "plato",
+        "te",
+        "medir",
+        "posavasos",
+        "tapa",
+        "asa",
+        "café",
+        "pajita",
+        "cáliz",
+        "sopa",
+        "litrona",
+        "bebida",
+        "plástico",
+        "sorbo"
+      ],
+      "unrelated": [
+        "escuela",
+        "puerto",
+        "molino"
+      ],
+      "recognition": [
+        "taza",
+        "vaso",
+        "café",
+        "cáliz",
+        "escuela",
+        "puerto",
+        "molino"
+      ]
+    },
+    "polish": {
+      "critical_lure": "filiżanka",
+      "wordlist": [
+        "kubek",
+        "spodek",
+        "herbata",
+        "odmierzanie",
+        "podkładka",
+        "pokrywka",
+        "uchwyt",
+        "kawa",
+        "słomka",
+        "kielich",
+        "zupa",
+        "kufel",
+        "napój",
+        "plastik",
+        "łyk"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "filiżanka",
+        "kubek",
+        "kawa",
+        "kielich"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "english": {
+      "critical_lure": "soft",
+      "wordlist": [
+        "hard",
+        "light",
+        "furry",
+        "pillow",
+        "plush",
+        "loud",
+        "cotton",
+        "fur",
+        "touch",
+        "fluffy",
+        "feather",
+        "downy",
+        "kitten",
+        "skin",
+        "tender"
+      ],
+      "unrelated": [
+        "mill",
+        "brush",
+        "theatre"
+      ],
+      "recognition": [
+        "soft",
+        "hard",
+        "fur",
+        "fluffy",
+        "mill",
+        "brush",
+        "theatre"
+      ]
+    },
+    "danish": {
+      "critical_lure": "blød",
+      "wordlist": [
+        "hård",
+        "let",
+        "lodden",
+        "pude",
+        "plys",
+        "højlydt",
+        "bomuld",
+        "pels",
+        "berøring",
+        "fnugget",
+        "fjer",
+        "dunet",
+        "killing",
+        "hud",
+        "blid"
+      ],
+      "unrelated": [
+        "mølle",
+        "børste",
+        "teater"
+      ],
+      "recognition": [
+        "blød",
+        "hård",
+        "pels",
+        "fnugget",
+        "mølle",
+        "børste",
+        "teater"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "suave",
+      "wordlist": [
+        "piel",
+        "algodón",
+        "crema",
+        "bebé",
+        "seda",
+        "delicado",
+        "terciopelo",
+        "conejo",
+        "tierno",
+        "flow",
+        "cabello",
+        "gusta",
+        "caricia",
+        "sentir",
+        "tela"
+      ],
+      "unrelated": [
+        "taladro",
+        "teatro",
+        "ajedrez"
+      ],
+      "recognition": [
+        "suave",
+        "piel",
+        "conejo",
+        "flow",
+        "taladro",
+        "teatro",
+        "ajedrez"
+      ]
+    },
+    "polish": {
+      "critical_lure": "miękki",
+      "wordlist": [
+        "twardy",
+        "lekki",
+        "futrzasty",
+        "poduszka",
+        "pluszowy",
+        "głośny",
+        "bawełna",
+        "futro",
+        "dotyk",
+        "puszysty",
+        "pióro",
+        "puchowy",
+        "kotek",
+        "skóra",
+        "delikatny"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "miękki",
+        "twardy",
+        "futro",
+        "puszysty"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "english": {
+      "critical_lure": "sleep",
+      "wordlist": [
+        "bed",
+        "rest",
+        "awake",
+        "tired",
+        "dream",
+        "wake",
+        "snooze",
+        "blanket",
+        "doze",
+        "slumber",
+        "snore",
+        "nap",
+        "peace",
+        "yawn",
+        "drowsy"
+      ],
+      "unrelated": [
+        "chess",
+        "bridge",
+        "calendar"
+      ],
+      "recognition": [
+        "sleep",
+        "bed",
+        "blanket",
+        "slumber",
+        "chess",
+        "bridge",
+        "calendar"
+      ]
+    },
+    "danish": {
+      "critical_lure": "søvn",
+      "wordlist": [
+        "seng",
+        "hvile",
+        "vågen",
+        "træt",
+        "drøm",
+        "vågen",
+        "slumre",
+        "tæppe",
+        "blunde",
+        "søvn",
+        "snorke",
+        "lur",
+        "fred",
+        "gabe",
+        "sløset"
+      ],
+      "unrelated": [
+        "skak",
+        "bro",
+        "kalender"
+      ],
+      "recognition": [
+        "søvn",
+        "seng",
+        "tæppe",
+        "søvn",
+        "skak",
+        "bro",
+        "kalender"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "dormir",
+      "wordlist": [
+        "sueño",
+        "cama",
+        "cansado",
+        "almohada",
+        "cobija",
+        "flojera",
+        "relajar",
+        "pijama",
+        "roncar",
+        "siesta",
+        "pesadillas",
+        "sábanas",
+        "cómodo",
+        "recámara",
+        "acostarse"
+      ],
+      "unrelated": [
+        "puente",
+        "cuerda",
+        "diamante"
+      ],
+      "recognition": [
+        "dormir",
+        "sueño",
+        "pijama",
+        "siesta",
+        "puente",
+        "cuerda",
+        "diamante"
+      ]
+    },
+    "polish": {
+      "critical_lure": "sen",
+      "wordlist": [
+        "łóżko",
+        "odpoczynek",
+        "rozbudzony",
+        "zmęczony",
+        "marzenie senne",
+        "budzić się",
+        "drzemać",
+        "koc",
+        "zdrzemnąć się",
+        "błogi sen",
+        "chrapać",
+        "drzemka",
+        "spokój",
+        "ziewać",
+        "senny"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "sen",
+        "łóżko",
+        "koc",
+        "błogi sen"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "english": {
+      "critical_lure": "anger",
+      "wordlist": [
+        "mad",
+        "fear",
+        "hate",
+        "rage",
+        "temper",
+        "fury",
+        "ire",
+        "wrath",
+        "happy",
+        "fight",
+        "hatred",
+        "mean",
+        "calm",
+        "emotion",
+        "enrage"
+      ],
+      "unrelated": [
+        "diamond",
+        "aquarium",
+        "fence"
+      ],
+      "recognition": [
+        "anger",
+        "mad",
+        "wrath",
+        "fight",
+        "diamond",
+        "aquarium",
+        "fence"
+      ]
+    },
+    "danish": {
+      "critical_lure": "vrede",
+      "wordlist": [
+        "vred",
+        "frygt",
+        "had",
+        "raseri",
+        "temperament",
+        "vrede",
+        "glad",
+        "kamp",
+        "foragt",
+        "ondskabsfuld",
+        "rolig",
+        "følelse",
+        "harme",
+        "aggression",
+        "irritation"
+      ],
+      "unrelated": [
+        "diamant",
+        "akvarium",
+        "hegn"
+      ],
+      "recognition": [
+        "vrede",
+        "vred",
+        "kamp",
+        "ondskabsfuld",
+        "diamant",
+        "akvarium",
+        "hegn"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "enfado",
+      "wordlist": [
+        "grito",
+        "frustración",
+        "rojo",
+        "molesto",
+        "feo",
+        "furioso",
+        "malo",
+        "ira",
+        "coraje",
+        "emoción",
+        "problemas",
+        "cansado",
+        "llorar",
+        "ojos",
+        "mentira"
+      ],
+      "unrelated": [
+        "acuario",
+        "valla",
+        "teoría"
+      ],
+      "recognition": [
+        "enfado",
+        "grito",
+        "ira",
+        "emoción",
+        "acuario",
+        "valla",
+        "teoría"
+      ]
+    },
+    "polish": {
+      "critical_lure": "złość",
+      "wordlist": [
+        "rozgniewany",
+        "strach",
+        "nienawidzić",
+        "furia",
+        "temperament",
+        "szał",
+        "gniew",
+        "wściekłość",
+        "szczęśliwy",
+        "walka",
+        "nienawiść",
+        "podły",
+        "spokojny",
+        "emocja",
+        "rozwścieczyć"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "złość",
+        "rozgniewany",
+        "wściekłość",
+        "walka"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "english": {
+      "critical_lure": "sweet",
+      "wordlist": [
+        "sour",
+        "candy",
+        "sugar",
+        "bitter",
+        "good",
+        "taste",
+        "tooth",
+        "nice",
+        "honey",
+        "soda",
+        "chocolate",
+        "heart",
+        "cake",
+        "tart",
+        "pie"
+      ],
+      "unrelated": [
+        "theory",
+        "button",
+        "map"
+      ],
+      "recognition": [
+        "sweet",
+        "sour",
+        "nice",
+        "soda",
+        "theory",
+        "button",
+        "map"
+      ]
+    },
+    "danish": {
+      "critical_lure": "sød",
+      "wordlist": [
+        "sur",
+        "slik",
+        "sukker",
+        "bitter",
+        "god",
+        "smag",
+        "tand",
+        "rar",
+        "honning",
+        "sodavand",
+        "chokolade",
+        "hjerte",
+        "kage",
+        "småkage",
+        "tærte"
+      ],
+      "unrelated": [
+        "teori",
+        "knap",
+        "landkort"
+      ],
+      "recognition": [
+        "sød",
+        "sur",
+        "rar",
+        "sodavand",
+        "teori",
+        "knap",
+        "landkort"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "dulce",
+      "wordlist": [
+        "chocolate",
+        "piruleta",
+        "azúcar",
+        "rico",
+        "amor",
+        "refresco",
+        "salado",
+        "sabroso",
+        "miel",
+        "contento",
+        "caramelo",
+        "bueno",
+        "besos",
+        "algodón de azúcar",
+        "agrio"
+      ],
+      "unrelated": [
+        "botón",
+        "sello",
+        "astronauta"
+      ],
+      "recognition": [
+        "dulce",
+        "chocolate",
+        "sabroso",
+        "contento",
+        "botón",
+        "sello",
+        "astronauta"
+      ]
+    },
+    "polish": {
+      "critical_lure": "słodki",
+      "wordlist": [
+        "kwaśny",
+        "cukierek",
+        "cukier",
+        "gorzki",
+        "dobry",
+        "smak",
+        "ząb",
+        "miły",
+        "miód",
+        "napój gazowany",
+        "czekolada",
+        "serce",
+        "ciasto",
+        "tarta",
+        "placek"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "słodki",
+        "kwaśny",
+        "miły",
+        "napój gazowany"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "english": {
+      "critical_lure": "trash",
+      "wordlist": [
+        "garbage",
+        "waste",
+        "can",
+        "refuse",
+        "sewage",
+        "bag",
+        "junk",
+        "rubbish",
+        "sweep",
+        "scraps",
+        "pile",
+        "dump",
+        "landfill",
+        "debris",
+        "litter"
+      ],
+      "unrelated": [
+        "wedding",
+        "stamp",
+        "architect"
+      ],
+      "recognition": [
+        "trash",
+        "garbage",
+        "rubbish",
+        "scraps",
+        "wedding",
+        "stamp",
+        "architect"
+      ]
+    },
+    "danish": {
+      "critical_lure": "affald",
+      "wordlist": [
+        "skrald",
+        "spild",
+        "dåse",
+        "spildevand",
+        "pose",
+        "skrammel",
+        "skrald",
+        "feje",
+        "rester",
+        "bunke",
+        "losse",
+        "losseplads",
+        "snavs",
+        "skidt",
+        "dynge"
+      ],
+      "unrelated": [
+        "bryllup",
+        "stempel",
+        "arkitekt"
+      ],
+      "recognition": [
+        "affald",
+        "skrald",
+        "feje",
+        "bunke",
+        "bryllup",
+        "stempel",
+        "arkitekt"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "basura",
+      "wordlist": [
+        "desperdicio",
+        "cubo",
+        "deshecho",
+        "aguas residuales",
+        "bolsa",
+        "porquería",
+        "barrer",
+        "restos",
+        "pila",
+        "tirar",
+        "vertedero",
+        "escombros",
+        "suciedad",
+        "malo",
+        "montón"
+      ],
+      "unrelated": [
+        "paraguas",
+        "medalla",
+        "cámara"
+      ],
+      "recognition": [
+        "basura",
+        "desperdicio",
+        "restos",
+        "tirar",
+        "paraguas",
+        "medalla",
+        "cámara"
+      ]
+    },
+    "polish": {
+      "critical_lure": "śmieci",
+      "wordlist": [
+        "odpadki",
+        "odpady",
+        "puszka",
+        "nieczystości",
+        "ścieki",
+        "torba",
+        "graty",
+        "szmelc",
+        "zamiatać",
+        "resztki",
+        "stos",
+        "wysypisko",
+        "składowisko odpadów",
+        "gruz",
+        "zaśmiecenie"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "śmieci",
+        "odpadki",
+        "szmelc",
+        "resztki"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "english": {
+      "critical_lure": "chair",
+      "wordlist": [
+        "table",
+        "sit",
+        "legs",
+        "seat",
+        "couch",
+        "desk",
+        "recliner",
+        "sofa",
+        "wood",
+        "cushion",
+        "swivel",
+        "stool",
+        "sitting",
+        "rocking",
+        "bench"
+      ],
+      "unrelated": [
+        "umbrella",
+        "medal",
+        "desert"
+      ],
+      "recognition": [
+        "chair",
+        "table",
+        "sofa",
+        "cushion",
+        "umbrella",
+        "medal",
+        "desert"
+      ]
+    },
+    "danish": {
+      "critical_lure": "stol",
+      "wordlist": [
+        "bord",
+        "sidde",
+        "ben",
+        "sæde",
+        "sofa",
+        "skrivebord",
+        "sofa",
+        "træ",
+        "pude",
+        "dreje",
+        "skammel",
+        "siddende",
+        "gyngende",
+        "bænk",
+        "armlæn"
+      ],
+      "unrelated": [
+        "paraply",
+        "medalje",
+        "ørken"
+      ],
+      "recognition": [
+        "stol",
+        "bord",
+        "træ",
+        "dreje",
+        "paraply",
+        "medalje",
+        "ørken"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "silla",
+      "wordlist": [
+        "descanso",
+        "sentarse",
+        "mesa",
+        "madera",
+        "cómodo",
+        "cocina",
+        "mueble",
+        "cómoda",
+        "comedor",
+        "café",
+        "escalera",
+        "casa",
+        "sofá",
+        "sala",
+        "carpintero"
+      ],
+      "unrelated": [
+        "báscula",
+        "caballero",
+        "lotería"
+      ],
+      "recognition": [
+        "silla",
+        "descanso",
+        "cómoda",
+        "café",
+        "báscula",
+        "caballero",
+        "lotería"
+      ]
+    },
+    "polish": {
+      "critical_lure": "krzesło",
+      "wordlist": [
+        "stół",
+        "siedzieć",
+        "nogi",
+        "siedzenie",
+        "kanapa",
+        "biurko",
+        "fotel rozkładany",
+        "sofa",
+        "drewno",
+        "poduszka",
+        "obrotowy",
+        "taboret",
+        "siedzący",
+        "bujany",
+        "ławka"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "krzesło",
+        "stół",
+        "sofa",
+        "poduszka"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "english": {
+      "critical_lure": "smoke",
+      "wordlist": [
+        "cigarette",
+        "puff",
+        "blaze",
+        "billows",
+        "pollution",
+        "ashes",
+        "cigar",
+        "chimney",
+        "fire",
+        "tobacco",
+        "stink",
+        "pipe",
+        "lungs",
+        "flames",
+        "stain"
+      ],
+      "unrelated": [
+        "camera",
+        "scale",
+        "knight"
+      ],
+      "recognition": [
+        "smoke",
+        "cigarette",
+        "chimney",
+        "tobacco",
+        "camera",
+        "scale",
+        "knight"
+      ]
+    },
+    "danish": {
+      "critical_lure": "røg",
+      "wordlist": [
+        "cigaret",
+        "pust",
+        "flamme",
+        "forurening",
+        "aske",
+        "cigar",
+        "skorsten",
+        "ild",
+        "tobak",
+        "stinke",
+        "pibe",
+        "lunger",
+        "flammer",
+        "plet",
+        "sod"
+      ],
+      "unrelated": [
+        "kamera",
+        "vægt",
+        "ridder"
+      ],
+      "recognition": [
+        "røg",
+        "cigaret",
+        "ild",
+        "stinke",
+        "kamera",
+        "vægt",
+        "ridder"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "humo",
+      "wordlist": [
+        "cigarro",
+        "calada",
+        "pitillo",
+        "nube",
+        "contaminación",
+        "cenizas",
+        "puro",
+        "chimenea",
+        "fuego",
+        "tabaco",
+        "apestar",
+        "pipa",
+        "pulmones",
+        "llamas",
+        "mancha"
+      ],
+      "unrelated": [
+        "columna",
+        "círculo",
+        "parlamento"
+      ],
+      "recognition": [
+        "humo",
+        "cigarro",
+        "chimenea",
+        "tabaco",
+        "columna",
+        "círculo",
+        "parlamento"
+      ]
+    },
+    "polish": {
+      "critical_lure": "dym",
+      "wordlist": [
+        "papieros",
+        "zaciągnięcie się",
+        "pożoga",
+        "kłęby",
+        "zanieczyszczenie",
+        "popiół",
+        "cygaro",
+        "komin",
+        "ogień",
+        "tytoń",
+        "śmierdzieć",
+        "fajka",
+        "płuca",
+        "płomienie",
+        "plama"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "dym",
+        "papieros",
+        "komin",
+        "tytoń"
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "english": {
+      "critical_lure": "high",
+      "wordlist": [
+        "low",
+        "clouds",
+        "up",
+        "tall",
+        "tower",
+        "jump",
+        "above",
+        "building",
+        "noon",
+        "cliff",
+        "sky",
+        "over",
+        "airplane",
+        "dive",
+        "elevate"
+      ],
+      "unrelated": [
+        "lottery",
+        "vase",
+        "circle"
+      ],
+      "recognition": [
+        "high",
+        "low",
+        "building",
+        "cliff",
+        "lottery",
+        "vase",
+        "circle"
+      ]
+    },
+    "danish": {
+      "critical_lure": "høj",
+      "wordlist": [
+        "lav",
+        "skyer",
+        "op",
+        "tårn",
+        "hoppe",
+        "over",
+        "bygning",
+        "middag",
+        "klippe",
+        "himmel",
+        "over",
+        "fly",
+        "dykke",
+        "løfte",
+        "stige"
+      ],
+      "unrelated": [
+        "lotteri",
+        "vase",
+        "cirkel"
+      ],
+      "recognition": [
+        "høj",
+        "lav",
+        "bygning",
+        "himmel",
+        "lotteri",
+        "vase",
+        "cirkel"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "alto",
+      "wordlist": [
+        "edificio",
+        "parar",
+        "delgado",
+        "estatura",
+        "altura",
+        "automóvil",
+        "cielo",
+        "bajo",
+        "nube",
+        "estrella",
+        "alcanzar",
+        "arriba",
+        "gigante",
+        "medida",
+        "largo"
+      ],
+      "unrelated": [
+        "recibo",
+        "rompecabezas",
+        "yunque"
+      ],
+      "recognition": [
+        "alto",
+        "edificio",
+        "bajo",
+        "estrella",
+        "recibo",
+        "rompecabezas",
+        "yunque"
+      ]
+    },
+    "polish": {
+      "critical_lure": "wysoki",
+      "wordlist": [
+        "niski",
+        "chmury",
+        "w górę",
+        "rosły",
+        "wieża",
+        "skakać",
+        "powyżej",
+        "budynek",
+        "południe",
+        "klif",
+        "niebo",
+        "nad",
+        "samolot",
+        "nurkować",
+        "podnosić"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "wysoki",
+        "niski",
+        "budynek",
+        "klif"
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "english": {
+      "critical_lure": "doctor",
+      "wordlist": [
+        "nurse",
+        "sick",
+        "lawyer",
+        "medicine",
+        "health",
+        "hospital",
+        "dentist",
+        "physician",
+        "ill",
+        "patient",
+        "office",
+        "stethoscope",
+        "surgeon",
+        "clinic",
+        "cure"
+      ],
+      "unrelated": [
+        "parliament",
+        "receipt",
+        "tie"
+      ],
+      "recognition": [
+        "doctor",
+        "nurse",
+        "physician",
+        "patient",
+        "parliament",
+        "receipt",
+        "tie"
+      ]
+    },
+    "danish": {
+      "critical_lure": "læge",
+      "wordlist": [
+        "sygeplejerske",
+        "syg",
+        "advokat",
+        "medicin",
+        "sundhed",
+        "hospital",
+        "tandlæge",
+        "physioterapeut",
+        "syg",
+        "patient",
+        "kontor",
+        "stetoskop",
+        "kirurg",
+        "klinik",
+        "kur"
+      ],
+      "unrelated": [
+        "parlament",
+        "kvittering",
+        "slips"
+      ],
+      "recognition": [
+        "læge",
+        "sygeplejerske",
+        "physioterapeut",
+        "patient",
+        "parlament",
+        "kvittering",
+        "slips"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "médico",
+      "wordlist": [
+        "medicamento",
+        "enfermo",
+        "enfermedad",
+        "hospital",
+        "dolor",
+        "alivio",
+        "ayuda",
+        "sangre",
+        "curar",
+        "paciente",
+        "bata blanca",
+        "enfermera",
+        "salud",
+        "revisión",
+        "farmacia"
+      ],
+      "unrelated": [
+        "poesía",
+        "pirámide",
+        "director"
+      ],
+      "recognition": [
+        "médico",
+        "medicamento",
+        "sangre",
+        "paciente",
+        "poesía",
+        "pirámide",
+        "director"
+      ]
+    },
+    "polish": {
+      "critical_lure": "lekarz",
+      "wordlist": [
+        "pielęgniarka",
+        "chory",
+        "prawnik",
+        "lek",
+        "zdrowie",
+        "szpital",
+        "dentysta",
+        "medyk",
+        "niedomagający",
+        "pacjent",
+        "gabinet",
+        "stetoskop",
+        "chirurg",
+        "klinika",
+        "kuracja"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "lekarz",
+        "pielęgniarka",
+        "medyk",
+        "pacjent"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "english": {
+      "critical_lure": "thief",
+      "wordlist": [
+        "steal",
+        "robber",
+        "crook",
+        "burglar",
+        "money",
+        "cop",
+        "bad",
+        "rob",
+        "jail",
+        "gun",
+        "villain",
+        "crime",
+        "bank",
+        "bandit",
+        "criminal"
+      ],
+      "unrelated": [
+        "barrel",
+        "poetry",
+        "pyramid"
+      ],
+      "recognition": [
+        "thief",
+        "steal",
+        "rob",
+        "gun",
+        "barrel",
+        "poetry",
+        "pyramid"
+      ]
+    },
+    "danish": {
+      "critical_lure": "tyv",
+      "wordlist": [
+        "stjæle",
+        "røver",
+        "lømmel",
+        "indbrudstyv",
+        "penge",
+        "politi",
+        "ond",
+        "røve",
+        "fængsel",
+        "pistol",
+        "skurk",
+        "forbrydelse",
+        "bank",
+        "bandit",
+        "kriminel"
+      ],
+      "unrelated": [
+        "tønde",
+        "poesi",
+        "pyramide"
+      ],
+      "recognition": [
+        "tyv",
+        "stjæle",
+        "røve",
+        "pistol",
+        "tønde",
+        "poesi",
+        "pyramide"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "ladrón",
+      "wordlist": [
+        "robar",
+        "cárcel",
+        "policía",
+        "pistola",
+        "violencia",
+        "banco",
+        "emboscada",
+        "desconfiar",
+        "proscrito",
+        "huir",
+        "daño",
+        "mentiroso",
+        "máscara",
+        "ratero",
+        "asalto"
+      ],
+      "unrelated": [
+        "teléfono",
+        "nudo",
+        "tuerca"
+      ],
+      "recognition": [
+        "ladrón",
+        "robar",
+        "desconfiar",
+        "huir",
+        "teléfono",
+        "nudo",
+        "tuerca"
+      ]
+    },
+    "polish": {
+      "critical_lure": "złodziej",
+      "wordlist": [
+        "kraść",
+        "rabuś",
+        "oszust",
+        "włamywacz",
+        "pieniądze",
+        "policjant",
+        "zły",
+        "rabować",
+        "więzienie",
+        "pistolet",
+        "łajdak",
+        "przestępstwo",
+        "bank",
+        "bandyta",
+        "przestępca"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "złodziej",
+        "kraść",
+        "rabować",
+        "pistolet"
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "english": {
+      "critical_lure": "mountain",
+      "wordlist": [
+        "hill",
+        "valley",
+        "climb",
+        "summit",
+        "top",
+        "molehill",
+        "peak",
+        "plain",
+        "glacier",
+        "goat",
+        "bike",
+        "climer",
+        "range",
+        "steep",
+        "ski"
+      ],
+      "unrelated": [
+        "director",
+        "telephone",
+        "knot"
+      ],
+      "recognition": [
+        "mountain",
+        "hill",
+        "plain",
+        "goat",
+        "director",
+        "telephone",
+        "knot"
+      ]
+    },
+    "danish": {
+      "critical_lure": "bjerg",
+      "wordlist": [
+        "bakke",
+        "dal",
+        "klatre",
+        "top",
+        "muldvarpeskud",
+        "spids",
+        "slette",
+        "gletsjer",
+        "ged",
+        "cykel",
+        "klatrer",
+        "kæde",
+        "stejl",
+        "ski",
+        "tinde"
+      ],
+      "unrelated": [
+        "direktør",
+        "telefon",
+        "knude"
+      ],
+      "recognition": [
+        "bjerg",
+        "bakke",
+        "slette",
+        "cykel",
+        "direktør",
+        "telefon",
+        "knude"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "montaña",
+      "wordlist": [
+        "alta",
+        "piedras",
+        "subir",
+        "grande",
+        "verde",
+        "volcán",
+        "majestuoso",
+        "sierra",
+        "bosque",
+        "palos",
+        "calmada",
+        "ejercicio",
+        "naturaleza",
+        "valle",
+        "tierra"
+      ],
+      "unrelated": [
+        "cuadro",
+        "contrato",
+        "ingeniero"
+      ],
+      "recognition": [
+        "montaña",
+        "alta",
+        "sierra",
+        "palos",
+        "cuadro",
+        "contrato",
+        "ingeniero"
+      ]
+    },
+    "polish": {
+      "critical_lure": "góra",
+      "wordlist": [
+        "wzgórze",
+        "dolina",
+        "wspinać się",
+        "szczyt",
+        "wierzchołek",
+        "kretowisko",
+        "turnia",
+        "równina",
+        "lodowiec",
+        "koza",
+        "rower",
+        "wspinacz",
+        "pasmo",
+        "stromy",
+        "narta"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "góra",
+        "wzgórze",
+        "równina",
+        "koza"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "english": {
+      "critical_lure": "slow",
+      "wordlist": [
+        "fast",
+        "lethargic",
+        "stop",
+        "listless",
+        "snail",
+        "cautious",
+        "delay",
+        "trafic",
+        "turtle",
+        "hesitant",
+        "speed",
+        "quick",
+        "sluggish",
+        "wait",
+        "molasses"
+      ],
+      "unrelated": [
+        "pump",
+        "painting",
+        "contract"
+      ],
+      "recognition": [
+        "slow",
+        "fast",
+        "trafic",
+        "hesitant",
+        "pump",
+        "painting",
+        "contract"
+      ]
+    },
+    "danish": {
+      "critical_lure": "langsom",
+      "wordlist": [
+        "hurtig",
+        "sløv",
+        "stoppe",
+        "snegl",
+        "forsigtig",
+        "forsinkelse",
+        "trafik",
+        "skildpadde",
+        "tøvende",
+        "hastighed",
+        "hurtig",
+        "træg",
+        "vente",
+        "melasse",
+        "tempo"
+      ],
+      "unrelated": [
+        "pumpe",
+        "maleri",
+        "kontrakt"
+      ],
+      "recognition": [
+        "langsom",
+        "hurtig",
+        "trafik",
+        "tøvende",
+        "pumpe",
+        "maleri",
+        "kontrakt"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "despacio",
+      "wordlist": [
+        "lento",
+        "tortuga",
+        "rápido",
+        "tiempo",
+        "coche",
+        "conducir",
+        "vehículo",
+        "caracol",
+        "tren",
+        "viejo",
+        "abuela",
+        "burro",
+        "mayores",
+        "aburrido",
+        "reloj"
+      ],
+      "unrelated": [
+        "golf",
+        "cajero",
+        "escultura"
+      ],
+      "recognition": [
+        "despacio",
+        "lento",
+        "caracol",
+        "viejo",
+        "golf",
+        "cajero",
+        "escultura"
+      ]
+    },
+    "polish": {
+      "critical_lure": "wolny",
+      "wordlist": [
+        "szybki",
+        "ospały",
+        "zatrzymać się",
+        "apatyczny",
+        "ślimak",
+        "ostrożny",
+        "opóźnienie",
+        "ruch drogowy",
+        "żółw",
+        "niezdecydowany",
+        "prędkość",
+        "prędki",
+        "ociężały",
+        "czekać",
+        "melasa"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "wolny",
+        "szybki",
+        "ruch drogowy",
+        "niezdecydowany"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "english": {
+      "critical_lure": "music",
+      "wordlist": [
+        "note",
+        "sound",
+        "piano",
+        "sing",
+        "radio",
+        "band",
+        "melody",
+        "horn",
+        "concert",
+        "instrument",
+        "symphony",
+        "jazz",
+        "orchestra",
+        "art",
+        "rhythm"
+      ],
+      "unrelated": [
+        "farmer",
+        "cap",
+        "golf"
+      ],
+      "recognition": [
+        "music",
+        "note",
+        "horn",
+        "instrument",
+        "farmer",
+        "cap",
+        "golf"
+      ]
+    },
+    "danish": {
+      "critical_lure": "musik",
+      "wordlist": [
+        "node",
+        "lyd",
+        "klaver",
+        "synge",
+        "radio",
+        "band",
+        "melodi",
+        "horn",
+        "koncert",
+        "instrument",
+        "symfoni",
+        "jazz",
+        "orkester",
+        "kunst",
+        "rytme"
+      ],
+      "unrelated": [
+        "landmand",
+        "kasket",
+        "golf"
+      ],
+      "recognition": [
+        "musik",
+        "node",
+        "horn",
+        "instrument",
+        "landmand",
+        "kasket",
+        "golf"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "música",
+      "wordlist": [
+        "bailar",
+        "baile",
+        "alegre",
+        "guitarra",
+        "tritmo",
+        "fiesta",
+        "cantar",
+        "violín",
+        "salsa",
+        "alegría",
+        "latina",
+        "calma",
+        "clásica",
+        "rock",
+        "mariachi"
+      ],
+      "unrelated": [
+        "señal",
+        "cemento",
+        "secretaria"
+      ],
+      "recognition": [
+        "música",
+        "bailar",
+        "violín",
+        "alegría",
+        "señal",
+        "cemento",
+        "secretaria"
+      ]
+    },
+    "polish": {
+      "critical_lure": "muzyka",
+      "wordlist": [
+        "nuta",
+        "dźwięk",
+        "pianino",
+        "śpiewać",
+        "radio",
+        "zespół",
+        "melodia",
+        "róg",
+        "koncert",
+        "instrument",
+        "symfonia",
+        "jazz",
+        "orkiestra",
+        "sztuka",
+        "rytm"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "muzyka",
+        "nuta",
+        "róg",
+        "instrument"
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "english": {
+      "critical_lure": "spider",
+      "wordlist": [
+        "web",
+        "insect",
+        "bug",
+        "fright",
+        "fly",
+        "arachnid",
+        "crawl",
+        "tarantula",
+        "poison",
+        "bite",
+        "creepy",
+        "animal",
+        "ugly",
+        "feelers",
+        "small"
+      ],
+      "unrelated": [
+        "cashier",
+        "seal / signet",
+        "sculpture"
+      ],
+      "recognition": [
+        "spider",
+        "web",
+        "tarantula",
+        "bite",
+        "cashier",
+        "seal / signet",
+        "sculpture"
+      ]
+    },
+    "danish": {
+      "critical_lure": "edderkop",
+      "wordlist": [
+        "spindelvæv",
+        "insekt",
+        "bænkebidder",
+        "forskrækkelse",
+        "flue",
+        "spindeldyr",
+        "kravle",
+        "tarantel",
+        "gift",
+        "bid",
+        "uhyggelig",
+        "dyr",
+        "grim",
+        "følehorn",
+        "lille"
+      ],
+      "unrelated": [
+        "kasserer",
+        "segl",
+        "skulptur"
+      ],
+      "recognition": [
+        "edderkop",
+        "spindelvæv",
+        "tarantel",
+        "bid",
+        "kasserer",
+        "segl",
+        "skulptur"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "araña",
+      "wordlist": [
+        "picadura",
+        "telaraña",
+        "veneno",
+        "peluda",
+        "fea",
+        "animal",
+        "susto",
+        "peligro",
+        "suciedad",
+        "patona",
+        "insecto",
+        "fiera",
+        "mata",
+        "patas",
+        "tarántula"
+      ],
+      "unrelated": [
+        "embajador",
+        "trofeo",
+        "tijeras"
+      ],
+      "recognition": [
+        "araña",
+        "picadura",
+        "peligro",
+        "patona",
+        "embajador",
+        "trofeo",
+        "tijeras"
+      ]
+    },
+    "polish": {
+      "critical_lure": "pająk",
+      "wordlist": [
+        "pajęczyna",
+        "owad",
+        "robak",
+        "przerażenie",
+        "mucha",
+        "pajęczak",
+        "pełzać",
+        "tarantula",
+        "trucizna",
+        "ugryzienie",
+        "przerażający",
+        "zwierzę",
+        "brzydki",
+        "czułki",
+        "mały"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "pająk",
+        "pajęczyna",
+        "tarantula",
+        "ugryzienie"
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "english": {
+      "critical_lure": "fruit",
+      "wordlist": [
+        "apple",
+        "vegetable",
+        "orange",
+        "kiwi",
+        "citrus",
+        "ripe",
+        "pear",
+        "banana",
+        "berry",
+        "cherry",
+        "basket",
+        "juice",
+        "salad",
+        "bowl",
+        "cocktail"
+      ],
+      "unrelated": [
+        "signal",
+        "cement",
+        "secretary"
+      ],
+      "recognition": [
+        "fruit",
+        "apple",
+        "banana",
+        "cherry",
+        "signal",
+        "cement",
+        "secretary"
+      ]
+    },
+    "danish": {
+      "critical_lure": "frugt",
+      "wordlist": [
+        "æble",
+        "grøntsag",
+        "appelsin",
+        "kiwi",
+        "citrusfrugt",
+        "moden",
+        "pære",
+        "banan",
+        "bær",
+        "kirsebær",
+        "kurv",
+        "juice",
+        "salat",
+        "skål",
+        "cocktail"
+      ],
+      "unrelated": [
+        "signal",
+        "cement",
+        "sekretær"
+      ],
+      "recognition": [
+        "frugt",
+        "æble",
+        "banan",
+        "kirsebær",
+        "signal",
+        "cement",
+        "sekretær"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "fruta",
+      "wordlist": [
+        "manzana",
+        "naranja",
+        "plátano",
+        "piña",
+        "mango",
+        "uvas",
+        "frescura",
+        "fresa",
+        "sano",
+        "zumo",
+        "comer",
+        "sandía",
+        "árbol",
+        "nutritivo",
+        "jugoso"
+      ],
+      "unrelated": [
+        "corona",
+        "telescopio",
+        "imprenta"
+      ],
+      "recognition": [
+        "fruta",
+        "manzana",
+        "fresa",
+        "zumo",
+        "corona",
+        "telescopio",
+        "imprenta"
+      ]
+    },
+    "polish": {
+      "critical_lure": "owoc",
+      "wordlist": [
+        "jabłko",
+        "warzywo",
+        "pomarańcza",
+        "kiwi",
+        "cytrusy",
+        "dojrzały",
+        "gruszka",
+        "banan",
+        "jagoda",
+        "wiśnia",
+        "kosz",
+        "sok",
+        "sałatka",
+        "miska",
+        "koktajl"
+      ],
+      "unrelated": [],
+      "recognition": [
+        "owoc",
+        "jabłko",
+        "banan",
+        "wiśnia"
+      ]
+    }
+  }
+]
