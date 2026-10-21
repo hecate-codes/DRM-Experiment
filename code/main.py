@@ -326,7 +326,7 @@ class Experiment:
         text = self.instructions[language]
         while True:
             self.window.color = "black"
-            self.show_text(f"{LANGUAGES[language]} · Instructions", height=0.055, pos=(0, 0.28), color="#A9C7E8")
+            self.show_text(f"{LANGUAGES[language]} · Instructions", height=0.055, pos=(0, 0.4), color="#A9C7E8")
             self.show_text(text, height=0.025, pos=(0, 0.02), wrapWidth = 1.5)
             self.show_text("START", height=0.05, pos=(0, -0.38), color="#8FD3B8")
             self.show_text("Click START or press Enter", height=0.028, pos=(0, -0.43), color="#A8B3C0")
