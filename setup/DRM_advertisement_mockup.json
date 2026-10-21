@@ -1,0 +1,164 @@
+[
+  {
+    "id": 1,
+    "english": {
+      "critical_lure": "coffee",
+      "wordlist": [
+        "tea",
+        "cup",
+        "espresso",
+        "latte",
+        "mug",
+        "beans",
+        "caffeine",
+        "morning",
+        "cream",
+        "hot",
+        "bitter",
+        "sugar",
+        "barista",
+        "aroma",
+        "roast"
+      ],
+      "unrelated": [
+        "lamp",
+        "ladder",
+        "envelope"
+      ],
+      "recognition": [
+        "coffee",
+        "cup",
+        "espresso",
+        "lamp",
+        "ladder",
+        "envelope"
+      ]
+    },
+    "danish": {
+      "critical_lure": "kaffe",
+      "wordlist": [
+        "te",
+        "kop",
+        "espresso",
+        "latte",
+        "krus",
+        "bønner",
+        "koffein",
+        "morgen",
+        "fløde",
+        "varm",
+        "bitter",
+        "sukker",
+        "barista",
+        "aroma",
+        "ristning"
+      ],
+      "unrelated": [
+        "lampe",
+        "stige",
+        "kuvert"
+      ],
+      "recognition": [
+        "kaffe",
+        "kop",
+        "espresso",
+        "lampe",
+        "stige",
+        "kuvert"
+      ]
+    },
+    "spanish": {
+      "critical_lure": "café",
+      "wordlist": [
+        "té",
+        "taza",
+        "espresso",
+        "latte",
+        "jarra",
+        "granos",
+        "cafeína",
+        "mañana",
+        "crema",
+        "caliente",
+        "amargo",
+        "azúcar",
+        "barista",
+        "aroma",
+        "tueste"
+      ],
+      "unrelated": [
+        "lámpara",
+        "escalera",
+        "sobre"
+      ],
+      "recognition": [
+        "café",
+        "taza",
+        "espresso",
+        "lámpara",
+        "escalera",
+        "sobre"
+      ]
+    },
+    "polish": {
+      "critical_lure": "kawa",
+      "wordlist": [
+        "herbata",
+        "filiżanka",
+        "espresso",
+        "latte",
+        "kubek",
+        "ziarna",
+        "kofeina",
+        "poranek",
+        "śmietanka",
+        "gorący",
+        "gorzki",
+        "cukier",
+        "barista",
+        "aromat",
+        "palarnia"
+      ],
+      "unrelated": [
+        "lampa",
+        "drabina",
+        "koperta"
+      ],
+      "recognition": [
+        "kawa",
+        "filiżanka",
+        "espresso",
+        "lampa",
+        "drabina",
+        "koperta"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "english": {
+      "critical_lure": "ocean",
+      "wordlist": ["sea", "wave", "beach", "fish", "island"],
+      "unrelated": ["keyboard", "triangle"],
+      "recognition": ["ocean", "wave", "beach", "keyboard", "triangle"]
+    },
+    "danish": {
+      "critical_lure": "hav",
+      "wordlist": ["sø", "bølge", "strand", "fisk", "ø"],
+      "unrelated": ["tastatur", "trekant"],
+      "recognition": ["hav", "bølge", "strand", "tastatur", "trekant"]
+    },
+    "spanish": {
+      "critical_lure": "océano",
+      "wordlist": ["mar", "ola", "playa", "pez", "isla"],
+      "unrelated": ["teclado", "triángulo"],
+      "recognition": ["océano", "ola", "playa", "teclado", "triángulo"]
+    },
+    "polish": {
+      "critical_lure": "ocean",
+      "wordlist": ["morze", "fala", "plaża", "ryba", "wyspa"],
+      "unrelated": ["klawiatura", "trójkąt"],
+      "recognition": ["ocean", "fala", "plaża", "klawiatura", "trójkąt"]
+    }
+  }
+]

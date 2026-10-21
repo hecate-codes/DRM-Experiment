@@ -191,8 +191,8 @@ class Experiment:
             self.check_escape()
             core.wait(min(self.config["timing_poll_interval"], max(0, deadline - core.getTime())))
 
-    def show_text(self, text: str, height: float = 0.06, pos: tuple[float, float] = (0, 0), color: str = "white") -> visual.TextStim:
-        stimulus = visual.TextStim(self.window, text=text, color=color, height=height, pos=pos, wrapWidth=1.45, units="height")
+    def show_text(self, text: str, height: float = 0.06, wrapWidth: float = 1.45, pos: tuple[float, float] = (0, 0), color: str = "white") -> visual.TextStim:
+        stimulus = visual.TextStim(self.window, text=text, color=color, height=height, pos=pos, wrapWidth=wrapWidth, units="height")
         stimulus.draw()
         return stimulus
 
@@ -343,9 +343,9 @@ class Experiment:
         text = self.instructions[language]
         while True:
             self.window.color = "black"
-            self.show_text(f"{LANGUAGES[language]} · Instructions", height=0.055, pos=(0, 0.28), color="#A9C7E8")
-            self.show_text(text, height=0.045, pos=(0, 0.02))
-            self.show_text("START", height=0.05, pos=(0, -0.34), color="#8FD3B8")
+            self.show_text(f"{LANGUAGES[language]} · Instructions", height=0.055, pos=(0, 0.4), color="#A9C7E8")
+            self.show_text(text, height=0.025, pos=(0, 0.02), wrapWidth = 1.5)
+            self.show_text("START", height=0.05, pos=(0, -0.38), color="#8FD3B8")
             self.show_text("Click START or press Enter", height=0.028, pos=(0, -0.43), color="#A8B3C0")
             self.window.flip()
             self.check_escape()
