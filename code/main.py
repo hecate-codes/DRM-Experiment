@@ -11,9 +11,9 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from psychopy import core, event, visual
+    from psychopy import core, event, sound, visual
 except ImportError:  # Keep the setup screen usable enough to explain the missing dependency.
-    core = event = visual = None
+    core = event = sound = visual = None
 
 import tkinter as tk
 from tkinter import messagebox, ttk
@@ -36,10 +36,16 @@ VERSION_LABELS = {
     2: "Version 2 · Whole list in a grid",
 }
 RESPONSE_LABELS = {
-    "english": ("Old", "New"),
-    "danish": ("Gammel", "Ny"),
-    "spanish": ("Antigua", "Nueva"),
-    "polish": ("Stare", "Nowe"),
+    "english": ("Yes", "No"),
+    "danish": ("Ja", "Nej"),
+    "spanish": ("Sí", "No"),
+    "polish": ("Tak", "Nie"),
+}
+RECOGNITION_QUESTIONS = {
+    "english": "Have you seen this word before?",
+    "danish": "Har du set dette ord før?",
+    "spanish": "¿Has visto esta palabra antes?",
+    "polish": "Czy widziałeś(-aś) to słowo wcześniej?",
 }
 CSV_FIELDS = [
     "participant_id", "experiment_id", "started_at", "language", "language_order",
@@ -180,6 +186,7 @@ class Experiment:
         self.mouse = None
         self.session: dict[str, Any] = {}
         self.writer: ResultWriter | None = None
+        self.fixation_beep = None
 
     def check_escape(self) -> None:
         if "escape" in event.getKeys(keyList=["escape"]):
@@ -201,6 +208,8 @@ class Experiment:
         self.show_text(f"List {list_position}", height=0.06, pos=(0, 0.3), color="#A9C7E8")
         self.show_text("+", height=0.09, pos=(0, 0))
         self.window.flip()
+        assert self.fixation_beep is not None
+        self.fixation_beep.play()
         self.wait(self.config["fixation_duration"])
 
     def show_list_label(self, list_position: int) -> None:
@@ -278,6 +287,15 @@ class Experiment:
         # A click can still be held when the next trial starts. Only accept a
         # fresh press edge so that one physical click can answer one word.
         mouse_was_down = bool(self.mouse.getPressed()[0])
+        question_stimulus = visual.TextStim(
+            self.window,
+            text=RECOGNITION_QUESTIONS[language],
+            color="#A9C7E8",
+            height=0.045,
+            pos=(0, 0.36),
+            wrapWidth=1.45,
+            units="height",
+        )
         word_stimulus = visual.TextStim(self.window, text=self.current_word, color="white", height=0.09, pos=(0, 0.12), wrapWidth=1.45, units="height")
         while True:
             self.check_escape()
@@ -297,11 +315,13 @@ class Experiment:
                     clicked_choice = "new"
                 if clicked_choice:
                     rt = times[0] if times and times[0] is not None else timer.getTime()
+                    question_stimulus.draw()
                     word_stimulus.draw()
                     self.draw_choice_buttons(language, pos, pressed=clicked_choice)
                     self.window.flip()
                     core.wait(self.config["button_feedback_duration"])
                     return clicked_choice, rt
+            question_stimulus.draw()
             word_stimulus.draw()
             self.draw_choice_buttons(language, pos)
             self.window.flip()
@@ -433,6 +453,7 @@ class Experiment:
         self.window = visual.Window(fullscr=True, color="black", units="height", allowGUI=False, monitor="testMonitor", colorSpace="rgb")
         self.mouse = event.Mouse(win=self.window, visible=True)
         try:
+            self.fixation_beep = sound.Sound(value=800, secs=0.12, volume=0.5)
             for index, language in enumerate(self.languages):
                 self.show_instructions(language)
                 for batch_start in range(0, len(assigned[language]), 5):
