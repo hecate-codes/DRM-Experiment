@@ -22,7 +22,7 @@ from tkinter import messagebox, ttk
 CODE_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = CODE_DIR.parent
 SETUP_DIR = PROJECT_DIR / "setup"
-WORDLISTS_FILE = SETUP_DIR / "wordlists.json"
+WORDLISTS_FILE = SETUP_DIR / "wordlists_full.json"
 INSTRUCTIONS_FILE = SETUP_DIR / "instructions.json"
 CONFIG_FILE = SETUP_DIR / "config.json"
 LANGUAGES = {
@@ -30,6 +30,10 @@ LANGUAGES = {
     "danish": "Danish",
     "spanish": "Spanish",
     "polish": "Polish",
+}
+VERSION_LABELS = {
+    1: "Version 1 · One word at a time",
+    2: "Version 2 · Whole list in a grid",
 }
 RESPONSE_LABELS = {
     "english": ("Old", "New"),
@@ -111,7 +115,7 @@ def classify_recognition(word: str, language_data: dict[str, Any]) -> tuple[bool
 
 def validate_inputs(wordlists: Any, instructions: Any) -> None:
     if not isinstance(wordlists, list) or len(wordlists) < 2 or len(wordlists) % 2:
-        raise ValueError("wordlists.json must contain an even number of at least two wordlists.")
+        raise ValueError("wordlists_full.json must contain an even number of at least two wordlists.")
     if not isinstance(instructions, dict):
         raise ValueError("instructions.json must contain an object keyed by language.")
     for language in LANGUAGES:
@@ -170,6 +174,8 @@ class Experiment:
         self.config = config
         self.wordlists = wordlists
         self.instructions = instructions
+        self.study_word_orders: dict[tuple[str, str], list[str]] = {}
+        self.recognition_word_orders: dict[tuple[str, str], list[str]] = {}
         self.window = None
         self.mouse = None
         self.session: dict[str, Any] = {}
@@ -211,20 +217,32 @@ class Experiment:
 
     def show_study_wordlist(self, words: list[str]) -> None:
         self.window.color = "black"
-        self.show_text("\n".join(words), height=0.075, color="white")
+        for index, word in enumerate(words):
+            row, column = divmod(index, 3)
+            visual.TextStim(
+                self.window,
+                text=word,
+                color="white",
+                height=0.05,
+                pos=(-0.48 + column * 0.48, 0.32 - row * 0.16),
+                wrapWidth=0.46,
+                units="height",
+            ).draw()
         self.window.flip()
         self.wait(self.config["wordlist_duration"])
 
-    def present_study(self, assigned: dict[str, list[dict[str, Any]]]) -> None:
+    def present_study(self, assigned: dict[str, list[dict[str, Any]]], start_position: int = 1) -> None:
         for language_order, language in enumerate(self.languages, start=1):
             if language not in assigned:
                 continue
-            for list_position, item in enumerate(assigned[language], start=1):
+            for list_position, item in enumerate(assigned[language], start=start_position):
                 self.show_study_list_intro(list_position)
                 if self.version == 2:
-                    self.show_study_wordlist(item[language]["wordlist"])
+                    words = self.study_word_orders[(language, str(item["id"]))]
+                    self.show_study_wordlist(words)
                 else:
-                    for word in item[language]["wordlist"]:
+                    words = self.study_word_orders[(language, str(item["id"]))]
+                    for word in words:
                         self.show_text(word, height=0.09)
                         self.window.flip()
                         self.wait(self.config["word_duration"])
@@ -288,15 +306,14 @@ class Experiment:
             self.draw_choice_buttons(language, pos)
             self.window.flip()
 
-    def present_recognition(self, assigned: dict[str, list[dict[str, Any]]]) -> None:
+    def present_recognition(self, assigned: dict[str, list[dict[str, Any]]], start_position: int = 1) -> None:
         for language_order, language in enumerate(self.languages, start=1):
             if language not in assigned:
                 continue
-            for list_position, item in enumerate(assigned[language], start=1):
+            for list_position, item in enumerate(assigned[language], start=start_position):
                 self.show_list_label(list_position)
                 data = item[language]
-                recognition_words = list(data["recognition"])
-                random.SystemRandom().shuffle(recognition_words)
+                recognition_words = self.recognition_word_orders[(language, str(item["id"]))]
                 for trial_position, word in enumerate(recognition_words, start=1):
                     self.current_word = word
                     response, rt = self.get_response(language)
@@ -356,9 +373,37 @@ class Experiment:
     def run(self) -> tuple[Path, Path]:
         started = datetime.now().astimezone()
         shuffled = list(self.wordlists)
-        random.SystemRandom().shuffle(shuffled)
+        randomizer = random.SystemRandom()
+        randomizer.shuffle(shuffled)
         count = len(shuffled) // 2
         assigned = {self.languages[0]: shuffled[:count], self.languages[1]: shuffled[count:]}
+        self.study_word_orders = {}
+        self.recognition_word_orders = {}
+        for language, items in assigned.items():
+            for item in items:
+                key = (language, str(item["id"]))
+                study_words = list(item[language]["wordlist"])
+                if self.version == 1:
+                    randomizer.shuffle(study_words)
+                self.study_word_orders[key] = study_words
+                recognition_words = list(item[language]["recognition"])
+                randomizer.shuffle(recognition_words)
+                self.recognition_word_orders[key] = recognition_words
+        presentation_order = []
+        for language in self.languages:
+            items = assigned[language]
+            presentation_order.append({
+                "language": language,
+                "wordlist_ids": [item["id"] for item in items],
+                "lists": [
+                    {
+                        "wordlist_id": item["id"],
+                        "study_word_order": self.study_word_orders[(language, str(item["id"]))],
+                        "recognition_word_order": self.recognition_word_orders[(language, str(item["id"]))],
+                    }
+                    for item in items
+                ],
+            })
         self.session = {
             "metadata": {
                 "experiment_id": started.strftime("DRM-%Y%m%dT%H%M%S%z"),
@@ -367,15 +412,12 @@ class Experiment:
                 "ended_at": None,
                 "status": "in_progress",
                 "experiment_version": self.version,
-                "experiment_version_label": f"Version {self.version}",
+                "experiment_version_label": VERSION_LABELS[self.version],
                 "languages": self.languages,
                 "language_order": [LANGUAGES[x] for x in self.languages],
                 "wordlists_per_language": count,
                 "wordlist_assignment": {language: [item["id"] for item in items] for language, items in assigned.items()},
-                "presentation_order": [
-                    {"language": language, "wordlist_ids": [item["id"] for item in assigned[language]]}
-                    for language in self.languages
-                ],
+                "presentation_order": presentation_order,
                 "configuration": self.config,
                 "source_files": {
                     "wordlists": str(WORDLISTS_FILE.relative_to(PROJECT_DIR)),
@@ -393,8 +435,11 @@ class Experiment:
         try:
             for index, language in enumerate(self.languages):
                 self.show_instructions(language)
-                self.present_study({language: assigned[language]})
-                self.present_recognition({language: assigned[language]})
+                for batch_start in range(0, len(assigned[language]), 5):
+                    batch = {language: assigned[language][batch_start:batch_start + 5]}
+                    list_position = batch_start + 1
+                    self.present_study(batch, start_position=list_position)
+                    self.present_recognition(batch, start_position=list_position)
                 if index == 0:
                     self.show_rest()
             self.session["metadata"]["status"] = "completed"
@@ -424,8 +469,8 @@ class SetupScreen:
     def __init__(self, root: tk.Tk):
         self.root = root
         self.root.title("DRM · Experiment setup")
-        self.root.geometry("760x610")
-        self.root.minsize(700, 570)
+        self.root.geometry("850x700")
+        self.root.minsize(800, 660)
         self.root.configure(bg="#F3F5F7")
         self.config: dict[str, Any] | None = None
         self.wordlists: list[dict[str, Any]] = []
@@ -470,14 +515,14 @@ class SetupScreen:
         self.second.grid(row=4, column=0, sticky="ew", padx=(0, 18))
         ttk.Label(card, text="Order determines which language comes first", style="CardLabel.TLabel").grid(row=4, column=1, sticky="w")
         ttk.Label(card, text="Experiment version", style="CardLabel.TLabel").grid(row=5, column=0, sticky="w", pady=(14, 5))
-        self.version = ttk.Combobox(card, values=("Version 1", "Version 2"), state="readonly", width=28)
+        self.version = ttk.Combobox(card, values=tuple(VERSION_LABELS.values()), state="readonly", width=38)
         self.version.grid(row=6, column=0, sticky="ew", padx=(0, 18))
-        ttk.Label(card, text="Version 1: words shown one by one\nVersion 2: full wordlist shown together", style="CardLabel.TLabel").grid(row=6, column=1, sticky="w")
+        ttk.Label(card, text="One word at a time uses a randomized study-word order.\nWhole-list mode shows all words together in a grid.", style="CardLabel.TLabel").grid(row=6, column=1, sticky="w")
         card.columnconfigure(0, weight=1)
         card.columnconfigure(1, weight=1)
         self.first.set("english")
         self.second.set("spanish")
-        self.version.set("Version 1")
+        self.version.set(VERSION_LABELS[2])
 
         detail = ttk.Frame(outer, style="Card.TFrame", padding=22)
         detail.pack(fill="x", pady=(14, 14))
@@ -524,7 +569,7 @@ class SetupScreen:
             return
         self.root.withdraw()
         try:
-            version = 1 if self.version.get() == "Version 1" else 2
+            version = 1 if self.version.get() == VERSION_LABELS[1] else 2
             experiment = Experiment(participant_id, [first, second], version, self.config, self.wordlists, self.instructions)
             paths = experiment.run()
             messagebox.showinfo("Experiment complete", f"Session data saved to:\n{paths[0]}\n{paths[1]}", parent=self.root)
