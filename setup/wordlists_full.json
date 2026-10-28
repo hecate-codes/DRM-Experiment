@@ -122,12 +122,19 @@
         "moskitiera",
         "okiennica"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "młotek",
+        "walizka",
+        "balon"
+      ],
       "recognition": [
         "okno",
         "drzwi",
         "otwarty",
-        "rama"
+        "rama",
+        "młotek",
+        "walizka",
+        "balon"
       ]
     }
   },
@@ -254,12 +261,19 @@
         "sole",
         "róża"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "ołówek",
+        "kotwica",
+        "tablica"
+      ],
       "recognition": [
         "zapach",
         "nos",
         "powiew",
-        "śmierdzieć"
+        "śmierdzieć",
+        "ołówek",
+        "kotwica",
+        "tablica"
       ]
     }
   },
@@ -281,7 +295,7 @@
         "freeze",
         "air",
         "shiver",
-        "artic",
+        "arctic",
         "frost"
       ],
       "unrelated": [
@@ -302,7 +316,7 @@
     "danish": {
       "critical_lure": "kulde",
       "wordlist": [
-        "varm",
+        "hed",
         "sne",
         "varm",
         "vinter",
@@ -386,12 +400,19 @@
         "arktyczny",
         "mróz"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "flaga",
+        "kościół",
+        "kompas"
+      ],
       "recognition": [
         "zimno",
         "gorący",
         "chłodny",
-        "pogoda"
+        "pogoda",
+        "flaga",
+        "kościół",
+        "kompas"
       ]
     }
   },
@@ -425,7 +446,7 @@
         "rough",
         "smooth",
         "coarse",
-        "riders",
+        "ridges",
         "book",
         "tennis",
         "factory"
@@ -442,7 +463,7 @@
         "takket",
         "rødmosset",
         "grov",
-        "ru",
+        "humpet",
         "barsk",
         "sand",
         "brædder",
@@ -518,12 +539,19 @@
         "grunt",
         "żwir"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "książka",
+        "tenis",
+        "fabryka"
+      ],
       "recognition": [
         "szorstki",
         "gładki",
         "chropowaty",
-        "jeźdźcy"
+        "grzbiety",
+        "książka",
+        "tenis",
+        "fabryka"
       ]
     }
   },
@@ -650,12 +678,19 @@
         "plastik",
         "łyk"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "globus",
+        "szkoła",
+        "port"
+      ],
       "recognition": [
         "filiżanka",
         "kubek",
         "kawa",
-        "kielich"
+        "kielich",
+        "globus",
+        "szkoła",
+        "port"
       ]
     }
   },
@@ -782,12 +817,19 @@
         "skóra",
         "delikatny"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "młyn",
+        "szczotka",
+        "teatr"
+      ],
       "recognition": [
         "miękki",
         "twardy",
         "futro",
-        "puszysty"
+        "puszysty",
+        "młyn",
+        "szczotka",
+        "teatr"
       ]
     }
   },
@@ -835,16 +877,16 @@
         "vågen",
         "træt",
         "drøm",
-        "vågen",
+        "vågne",
         "slumre",
         "tæppe",
         "blunde",
-        "søvn",
+        "dvale",
         "snorke",
         "lur",
         "fred",
         "gabe",
-        "sløset"
+        "døsig"
       ],
       "unrelated": [
         "skak",
@@ -855,7 +897,7 @@
         "søvn",
         "seng",
         "tæppe",
-        "søvn",
+        "dvale",
         "skak",
         "bro",
         "kalender"
@@ -914,12 +956,19 @@
         "ziewać",
         "senny"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "szachy",
+        "most",
+        "kalendarz"
+      ],
       "recognition": [
         "sen",
         "łóżko",
         "koc",
-        "błogi sen"
+        "błogi sen",
+        "szachy",
+        "most",
+        "kalendarz"
       ]
     }
   },
@@ -967,7 +1016,7 @@
         "had",
         "raseri",
         "temperament",
-        "vrede",
+        "arrig",
         "glad",
         "kamp",
         "foragt",
@@ -1046,12 +1095,19 @@
         "emocja",
         "rozwścieczyć"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "diament",
+        "akwarium",
+        "płot"
+      ],
       "recognition": [
         "złość",
         "rozgniewany",
         "wściekłość",
-        "walka"
+        "walka",
+        "diament",
+        "akwarium",
+        "płot"
       ]
     }
   },
@@ -1178,12 +1234,19 @@
         "tarta",
         "placek"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "teoria",
+        "guzik",
+        "mapa"
+      ],
       "recognition": [
         "słodki",
         "kwaśny",
         "miły",
-        "napój gazowany"
+        "napój gazowany",
+        "teoria",
+        "guzik",
+        "mapa"
       ]
     }
   },
@@ -1232,7 +1295,7 @@
         "spildevand",
         "pose",
         "skrammel",
-        "skrald",
+        "ragelse",
         "feje",
         "rester",
         "bunke",
@@ -1310,12 +1373,19 @@
         "gruz",
         "zaśmiecenie"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "ślub",
+        "pieczątka",
+        "architekt"
+      ],
       "recognition": [
         "śmieci",
         "odpadki",
         "szmelc",
-        "resztki"
+        "resztki",
+        "ślub",
+        "pieczątka",
+        "architekt"
       ]
     }
   },
@@ -1362,7 +1432,7 @@
         "sidde",
         "ben",
         "sæde",
-        "sofa",
+        "divan",
         "skrivebord",
         "sofa",
         "træ",
@@ -1442,12 +1512,19 @@
         "bujany",
         "ławka"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "parasol",
+        "medal",
+        "pustynia"
+      ],
       "recognition": [
         "krzesło",
         "stół",
         "sofa",
-        "poduszka"
+        "poduszka",
+        "parasol",
+        "medal",
+        "pustynia"
       ]
     }
   },
@@ -1574,12 +1651,19 @@
         "płomienie",
         "plama"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "kamera",
+        "waga",
+        "rycerz"
+      ],
       "recognition": [
         "dym",
         "papieros",
         "komin",
-        "tytoń"
+        "tytoń",
+        "kamera",
+        "waga",
+        "rycerz"
       ]
     }
   },
@@ -1627,7 +1711,7 @@
         "op",
         "tårn",
         "hoppe",
-        "over",
+        "oppe",
         "bygning",
         "middag",
         "klippe",
@@ -1706,12 +1790,19 @@
         "nurkować",
         "podnosić"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "loteria",
+        "wazon",
+        "okrąg"
+      ],
       "recognition": [
         "wysoki",
         "niski",
         "budynek",
-        "klif"
+        "klif",
+        "loteria",
+        "wazon",
+        "okrąg"
       ]
     }
   },
@@ -1761,8 +1852,8 @@
         "sundhed",
         "hospital",
         "tandlæge",
-        "physioterapeut",
-        "syg",
+        "fysioterapeut",
+        "utilpas",
         "patient",
         "kontor",
         "stetoskop",
@@ -1778,7 +1869,7 @@
       "recognition": [
         "læge",
         "sygeplejerske",
-        "physioterapeut",
+        "fysioterapeut",
         "patient",
         "parlament",
         "kvittering",
@@ -1838,12 +1929,19 @@
         "klinika",
         "kuracja"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "parlament",
+        "paragon",
+        "krawat"
+      ],
       "recognition": [
         "lekarz",
         "pielęgniarka",
         "medyk",
-        "pacjent"
+        "pacjent",
+        "parlament",
+        "paragon",
+        "krawat"
       ]
     }
   },
@@ -1970,12 +2068,19 @@
         "bandyta",
         "przestępca"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "beczka",
+        "poezja",
+        "piramida"
+      ],
       "recognition": [
         "złodziej",
         "kraść",
         "rabować",
-        "pistolet"
+        "pistolet",
+        "beczka",
+        "poezja",
+        "piramida"
       ]
     }
   },
@@ -2102,12 +2207,19 @@
         "stromy",
         "narta"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "dyrektor",
+        "telefon",
+        "węzeł"
+      ],
       "recognition": [
         "góra",
         "wzgórze",
         "równina",
-        "koza"
+        "koza",
+        "dyrektor",
+        "telefon",
+        "węzeł"
       ]
     }
   },
@@ -2140,7 +2252,7 @@
       "recognition": [
         "slow",
         "fast",
-        "trafic",
+        "traffic",
         "hesitant",
         "pump",
         "painting",
@@ -2160,7 +2272,7 @@
         "skildpadde",
         "tøvende",
         "hastighed",
-        "hurtig",
+        "kvik",
         "træg",
         "vente",
         "melasse",
@@ -2234,12 +2346,19 @@
         "czekać",
         "melasa"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "pompa",
+        "obraz",
+        "umowa"
+      ],
       "recognition": [
         "wolny",
         "szybki",
         "ruch drogowy",
-        "niezdecydowany"
+        "niezdecydowany",
+        "pompa",
+        "obraz",
+        "umowa"
       ]
     }
   },
@@ -2366,12 +2485,19 @@
         "sztuka",
         "rytm"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "rolnik",
+        "czapka",
+        "golf"
+      ],
       "recognition": [
         "muzyka",
         "nuta",
         "róg",
-        "instrument"
+        "instrument",
+        "rolnik",
+        "czapka",
+        "golf"
       ]
     }
   },
@@ -2498,12 +2624,19 @@
         "czułki",
         "mały"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "kasjer",
+        "pieczęć",
+        "rzeźba"
+      ],
       "recognition": [
         "pająk",
         "pajęczyna",
         "tarantula",
-        "ugryzienie"
+        "ugryzienie",
+        "kasjer",
+        "pieczęć",
+        "rzeźba"
       ]
     }
   },
@@ -2630,12 +2763,19 @@
         "miska",
         "koktajl"
       ],
-      "unrelated": [],
+      "unrelated": [
+        "sygnał",
+        "cement",
+        "sekretarka"
+      ],
       "recognition": [
         "owoc",
         "jabłko",
         "banan",
-        "wiśnia"
+        "wiśnia",
+        "sygnał",
+        "cement",
+        "sekretarka"
       ]
     }
   }
