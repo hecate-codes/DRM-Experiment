@@ -36,3 +36,11 @@ Edit `setup/config.json` to set durations in seconds. Its `_comments` field desc
 The app writes a participant-and-timestamp-named CSV and JSON file to the output directory. Both are updated after each recognition response, so an interrupted session retains collected responses. CSV has one row per recognition trial, including the canonical response (`old` / `new`), item type, truth status, and reaction time. JSON additionally stores session metadata, exact list assignments, and localized button labels. Escape stops the session and marks the output `aborted`.
 
 Recognition responses can be made with the on-screen Yes/No buttons or the left/right arrow keys (left = Yes/old, right = No/new); `1` and `2` also map to Yes/old and No/new. The stored `response` value remains canonical `old` / `new`, and `response_label` stores the localized Yes/No label.
+
+## Analysis
+
+`analysis/analyze.py` scores every completed session JSON in `data/` (or the files and folders passed as arguments) and runs the significance tests: Fisher's exact and Mann–Whitney tests within each participant's answers, and paired t-tests with a Wilcoxon check across participants once there are at least two. It writes `data/analysis/results.json`; `--tables <folder>` also writes the row tables the results dashboard reads. Trials whose recognition word matches no study, lure or unrelated word (for example a misspelling) are left out and listed in the output. SciPy is required; it is installed with PsychoPy.
+
+```
+python analysis/analyze.py data/ --tables data/analysis/tables
+```
