@@ -1,0 +1,469 @@
+---
+title: "Analysis - Experiment in Cognitive Science Group 4"
+author: "Elena, Frederik & Daniel"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    self_contained: true
+    mathjax: default
+---
+
+# Initial Mock Analysis based on the guided webpage on Binomial Generalized Linear Mixed Model: <https://library.virginia.edu/data/articles/getting-started-with-binomial-generalized-linear-mixed-models>
+
+## Simulating data
+
+```{r}
+n <- 250
+id <- seq(n)
+day <- 1:14
+d <- expand.grid(id = id, day = day)
+set.seed(1)
+trt <- sample(c("control", "treat"), size = n, replace = TRUE)
+sex <- sample(c("female", "male"), size = n, replace = TRUE)
+d$trt <- trt[d$id]
+d$sex <- sex[d$id]
+d <- d[order(d$id, d$day),]
+rownames(d) <- NULL
+head(d, n = 15)
+```
+
+## Adding *fixed effect*
+
+```{r}
+d$trtsex <- interaction(d$trt, d$sex)
+probs <- c(0.40, 0.85, 0.30, 0.50)
+names(probs) <- levels(d$trtsex)
+d$p <- probs[d$trtsex]
+```
+
+## Adding *random effect*
+
+```{r}
+set.seed(3)
+r_probs <- rnorm(n = n, mean = 0, sd = 0.03)
+d$random_p <- r_probs[d$id]
+d$p <- d$p + d$random_p
+```
+
+## Generating outcomes. The dependent variable
+
+```{r}
+d$y <- rbinom(n = nrow(d), size = 1, prob = d$p)
+```
+
+## Inspect the simulated data
+
+```{r}
+head(d[c("id", "day", "trt", "sex", "p", "y")])
+```
+
+```{r}
+head(d[d$id == 5, c("id", "day", "trt", "sex", "p", "y")])
+```
+
+Note from the article: "**Full disclosure**: The way we just simulated our data is not technically correct! We could have easily generated a random effect that pushed a subject’s probability beyond 1 or below 0! However, we thought this approach was a good place to start because it allows us to think in terms of probabilities. The correct way is demonstrated later in the article and, as we’ll see, involves log-odds, which are less intuitive."
+
+------------------------------------------------------------------------
+
+## Guide through the modelling
+
+Now let’s work backwards and pretend we don’t know the probabilities we defined above. We just have `id`, `day`, `trt`, `sex` and `y`. We want to fit a binomial GLMM model to see how `sex` and `trt` affect the probability of eating vegetables. In real life, we won’t know if or how they affect the probability. We may have a hunch, but all we can really do is propose a model and see how well it fits the data. To do this, we’ll use the `glmer()` function in the lme4 package.
+
+Let’s make life easy for us and propose the “correct” model, which we know since we simulated the data. We model `y` as a function of `sex`, `trt`, and their interaction: `y ~ trt * sex`. We also include a random effect for each subject with `+ (1|id)`, which is also known as a *random intercept* since the model estimates a different intercept for each subject. We can read `1|id` as “the intercept is conditional on subject id.” (In R model syntax, `1` represents the intercept.) We also specify `family = binomial` to indicate we assume the response was drawn from a binomial distribution, which is correct in this case.
+
+```{r}
+library(lme4)
+m <- glmer(y ~ trt * sex + (1|id), data = d, family = binomial)
+summary(m, corr = FALSE)
+```
+
+In the summary we see random effects and fixed effects. The fixed effect coefficients are not on the probability scale but on the log-odds, or *logit*, scale. The logit transformation takes values ranging from 0 to 1 (probabilities) and transforms them to values ranging from $-\infty$ to $+\infty$. This allows us to create additive linear models without worrying about going above 1 or below 0. To get probabilities out of our model, we need to use the *inverse logit*. There is function for this in base R called `plogis()`. For example, the predicted log-odds a female in the control group eats vegetables is the intercept: -0.30840. The inverse logit of that is:
+
+```{r}
+plogis(-0.30840)
+```
+
+The predicted probability of 0.42 is pretty close to the 0.40 value we used to generate the data.
+
+The predicted log-odds a female in the treatment group eats vegetables is the intercept plus the coefficient for trttreat: -0.30840 + 2.18835 = 1.87995. The inverse logit is:
+
+```{r}
+plogis(1.87995)
+```
+
+The predicted probability of 0.87 is close to the 0.85 value we used to generate the data.
+
+The predicted log-odds a male in the control group eats vegetables is the intercept plus the coefficient for sexmale: -0.30840 + -0.63440 = -0.9428. The inverse logit is:
+
+```{r}
+plogis(-0.9428)
+```
+
+The predicted probability of 0.28 is close to the 0.30 value we used to generate the data.
+
+Finally the predicted log-odds a male in the treatment group eats vegetables is the sum of all the coefficients: -0.30840 + 2.18835 + -0.63440 + -1.21669 = 0.02886. The inverse logit is:
+
+```{r}
+plogis(0.02886)
+```
+
+Instead of using plogis(), we can simply use the predict() function. The re.form = NA argument says to only estimate the fixed effects. The data frame given to the newdata argument represents all possible combinations of subject type.
+
+```{r}
+predict(m, type = "response", 
+        re.form = NA,
+        newdata = data.frame(sex = c("female", "female", 
+                                     "male", "male"),
+                             trt = c("control", "treat",
+                                     "control", "treat"))
+        )
+```
+
+We could also interpret the model coefficients. To do this, we exponentiate them to get an odds ratio. For example, exponentiating the treat coefficient yields 8.92.
+
+```{r}
+exp(2.18835)
+```
+
+That says the odds of “success” (i.e., eating vegetables) for a female in the treatment group is about 8.9 times higher than the odds of success for a female in the control group.
+
+We could also exponentiate the confidence interval to get a lower and upper bound on the odds ratio:
+
+```{r}
+exp(confint(m, parm = "trttreat"))
+```
+
+But odds ratios are relative and can sometimes sound alarmist. For example, let’s say the effect of treat caused the probability of success to increase from 0.001 to 0.009. Neither probability is very likely, but the odds ratio is about 9.
+
+```{r}
+odds1 <- 0.001/(1 - 0.001)
+odds2 <- 0.009/(1 - 0.009)
+odds2/odds1
+```
+
+In this case, describing the treatment effect as making the odds of success 9 times more likely may suggest to an unsuspecting reader that it’s more efficacious than it really is. That’s why it’s a good idea to examine expected probabilities in addition to odds ratios.
+
+In the "Random Effects:" section, we see the estimated standard deviation of the intercept random effect, which we can extract from the model object with the VarCorr() function.
+
+```{r}
+VarCorr(m)
+```
+
+0.20 is the estimate of 0.03, the standard deviation we used to simulate our random probability effects. This seems to be a rather poor estimate. However, if we calculate a 95% confidence interval on this estimate, we see that 0.03 falls well within the interval. To do this we call the confint() function and specify parm = "theta\_" to indicate we want a confidence interval for the estimated standard deviation of the intercept random effect. Setting oldNames = FALSE provides more informative output.
+
+```{r}
+confint(m, parm = "theta_", oldNames = FALSE)
+```
+
+sd\_(Intercept)\|id 0 0.3453926 This confidence interval extends to 0, suggesting there may be no random variability between subjects. However, we know we have variability because we generated the data. Plus the structure of the data dictates we should accommodate variance between subjects as well as within subjects. In other words, we don’t have independent observations. So in real life we wouldn’t seriously entertain dropping the random effect.
+
+If we were to report this model using mathematical notation, we might write it in this form:
+
+$${Prob}(y_{j} = 1) = \text{logit}^{-1}(-0.31 + 2.19 \times \text{Treat} - 0.63 \times \text{Male} - 1.22 \times \text{Treat} \times \text{Male} + u_j)$$ where $j$ represents the subject id and
+
+$$u_j \sim N(0, 0.04)$$
+
+The $u_j$ is the random effect for each person. This says each subject’s random effect is assumed to be drawn from a normal distribution with mean 0 and standard deviation 0.20 (variance = 0.04).
+
+Side note: Previously, we mentioned that we had generated our fake data incorrectly because we ran the risk of simulating probabilities outside the range of [0,1]. The correct way would have been to use the logit transformation as just described. However, that means working with log-odds instead of probabilities, which are less intuitive. It’s not impossible to do, just inconvenient. Here’s how we could have simulated our response probabilities using log-odds and a logit transformation. See this page for how we derived the log-odds.
+
+```{r}
+d$p2 <- plogis(-0.4054651 + 
+                 2.140066*(d$trt == "treat") +
+                 -0.4418328*(d$sex == "male") +
+                 -1.292768*(d$trt == "treat")*(d$sex == "male") +
+                 rnorm(n = n, mean = 0, sd = 0.03)[d$id])
+d$y2 <- rbinom(n = nrow(d), size = 1, prob = d$p2)
+```
+
+Returning to our estimated model, m, we can use it to simulate response data with the simulate() function. If our model is “good,” it should simulate response data similar to what we observed. Here we use it to simulate 100 different data sets. It essentially takes our 3500 observed predictors, feeds them into the model, and generates a new series of ones and zeroes to indicate whether someone ate a vegetable or not. The result is a 100 column data frame which we save to an object called sim.
+
+```{r}
+sim <- simulate(m, nsim = 100)
+```
+
+So what can we do with this data frame? One application is to use it to visualize how our estimated model performs compared to our observed data. We can look at our observed data by simply taking the mean of y by trt and sex using the aggregate() function.
+
+```{r}
+obs <- aggregate(d$y, by = list(trt = d$trt, sex = d$sex), mean)
+obs
+```
+
+Notice the observed probabilities are very close to our model predicted probabilities.
+
+Now let’s do the same thing to all the columns in the sim data frame. We apply the aggregate() function to each column, passing to aggregate() the same arguments we used for the observed data. Then we combine the results into one data frame using the do.call() and rbind() functions.
+
+```{r}
+s_p <- lapply(sim, aggregate,
+              by = list(trt = d$trt,sex = d$sex),
+              mean)
+s_df <- do.call(rbind, s_p)
+```
+
+Now we can plot the observed and simulated data to see how close the model-simulated data comes to the observed data. We use ggplot2 to create this plot. First we use geom_point() to plot the obs data frame, making the observed proportions appear with a bigger blue point. Then we plot the simulated data in the s_df data frame using geom_jitter(), which “jitters” the points sideways. The alpha = 1/2 argument makes the points transparent and the shape = 1 argument turns the points into open circles.
+
+```{r}
+library(ggplot2)
+ggplot() +
+  geom_point(aes(y = x, x = trt), data = obs, 
+             size = 4, color = "blue") +
+  geom_jitter(aes(y = x, x = trt), data = s_df, 
+              width = 0.2, height = 0, shape = 1, alpha = 1/2) +
+  facet_wrap(~sex) +
+  labs(x = "Treatment", y = "Predicted Probability", 
+       title = "Model with interaction")
+```
+
+We can see our model-simulated data hovers very closely to the observed data, which is not surprising since we fit the “correct” model to the data.
+
+Let’s fit a wrong model and recreate the plot. Below we fit a model without an interaction of trt and sex. This is not how we simulated the data, so we know the model is wrong. After we fit the model, we rerun the same code above to simulate responses from our model 100 times and plot them with the observed data.
+
+```{r}
+m2 <- glmer(y ~ trt + sex + (1|id), data = d, family = binomial)
+sim2 <- simulate(m2, nsim = 100)
+s_p2 <- lapply(sim2, aggregate,
+              by = list(trt = d$trt, sex = d$sex),
+              mean)
+s_df2 <- do.call(rbind, s_p2)
+ggplot() +
+  geom_point(aes(y = x, x = trt), data = obs, 
+             size = 4, color = "blue") +
+  geom_jitter(aes(y = x, x = trt), data = s_df2, 
+              width = 0.2, height = 0, shape = 1, alpha = 1/2) +
+  facet_wrap(~sex) +
+  labs(x = "Treatment", y = "Predicted Probability", 
+       title = "Wrong model: without interaction")
+```
+
+Our model is systematically under-predicting and over-predicting probabilities of success. If our model was “good,” we would expect it to generate data similar to what we observed.
+
+# Our Analysis
+
+Our data has the same "long" structure as the mock data frame in the guide: one row per trial, repeated measurements within each participant, and a binary outcome. The studied and unrelated words were inspected separately as a control (hit rate and baseline false-alarm rate). They are not part of the model. The analysis only uses the **critical-lure trials**.
+
+The mapping to the guide is:
+
+| Guide (mock) | Our experiment |
+|----------------|-------------------------------------------------------|
+| `id` | `id`: participant (`participant_id`) |
+| `day` | the critical-lure trials per participant (one per word list, in each language) |
+| `trt`, `sex` | `lang`: L1 (native) / L2 (English); `native`: Danish / Spanish |
+| `y` (ate veg.) | `y`: the critical lure was falsely recognised, "old" (1), or correctly rejected, "new" (0) |
+
+Each participant did the task once in their native language (L1: Danish or Spanish) and once in English (L2). Polish participants are excluded. The research question: **does the probability of falsely recognising the critical lure depend on test language (L1/L2), native language (Danish/Spanish), and their interaction?**
+
+## Loading the data
+
+The whole data frame is stored in `critical_lure_summary.csv`. It has one row per critical-lure trial (Polish participants and all other item types are already removed):
+
+| Column | Meaning |
+|---------------------------|---------------------------------------------|
+| `participant_id` | participant number |
+| `native_language` | danish / spanish |
+| `trial_id` | presentation position of the trial (1 to 20) |
+| `trial_language` | language of the trial (native language or english) |
+| `task_order` | whether the trial was in the 1st or 2nd language session |
+| `critical_lure_identified_as_seen` | 1 = lure falsely recognised ("old"), 0 = correctly rejected |
+
+```{r load-data}
+library(lme4)
+library(ggplot2)
+
+# The file starts with a byte-order mark, hence UTF-8-BOM
+raw <- read.csv("critical_lure_summary.csv", fileEncoding = "UTF-8-BOM")
+dim(raw)
+```
+
+## Preprocessing
+
+The file already holds only critical-lure trials, so we only rename and recode the variables. `y = 1` means the lure was falsely recognised.
+
+```{r preprocess}
+# stop if the file is not what we expect
+stopifnot(!anyNA(raw),
+          raw$native_language %in% c("danish", "spanish"),
+          raw$trial_language == "english" | raw$trial_language == raw$native_language,
+          raw$critical_lure_identified_as_seen %in% c(0, 1),
+          !duplicated(raw[c("participant_id", "trial_id")]))
+
+lure <- data.frame(
+  id     = factor(raw$participant_id),
+  native = factor(raw$native_language, levels = c("danish", "spanish")),
+  lang   = factor(ifelse(raw$trial_language == "english", "L2", "L1"), levels = c("L1", "L2")),
+  order  = factor(raw$task_order),
+  trial  = raw$trial_id,
+  y      = raw$critical_lure_identified_as_seen
+)
+
+# Sanity checks: participants per group and lure trials per participant x language
+table(unique(lure[c("id", "native")])$native)
+table(lure$id, lure$lang)
+head(lure, n = 15)
+```
+
+## Observed lure rates per participant
+
+Proportion of falsely recognised lures per participant in L1 and L2. These are the observed rates the model's fixed effects should reproduce on average.
+
+```{r observed}
+obs_pp <- aggregate(y ~ id + native + lang, data = lure, FUN = mean)
+reshape(obs_pp, idvar = c("id", "native"), timevar = "lang", direction = "wide")
+
+ggplot(obs_pp, aes(x = lang, y = y, group = id)) +
+  geom_line(alpha = 0.4) +
+  geom_point(aes(color = native)) +
+  facet_wrap(~native) +
+  labs(x = "Test language", y = "Lure false-recognition rate",
+       title = "Observed lure rates per participant", color = "Native language")
+```
+
+### Check for empty cells (separation)
+
+If a cell has **zero** (or only) "old" answers, the logit estimate for that cell goes towards $\pm\infty$. You then see huge coefficients with huge SEs and convergence warnings. Check this table on the full data before interpreting the model.
+
+```{r cell-counts}
+xtabs(y ~ native + lang, data = lure)   # number of falsely recognised lures
+xtabs(~ native + lang, data = lure)     # number of lure trials
+```
+
+## Fitting the binomial GLMM
+
+Same approach as the guide: `y` is modelled on the log-odds scale as a function of the fixed effects `lang * native`, plus a random intercept per participant `(1 | id)`. The reference cell is L1 test, Danish natives. The terms of interest are `langL2` (the L1 to L2 change for Danes), `nativespanish` (Spanish vs Danish in L1) and the interaction `langL2:nativespanish` (whether the L1 to L2 change differs between the two groups).
+
+```{r fit-lure}
+m_lure <- glmer(y ~ lang * native + (1 | id),
+                data = lure, family = binomial)
+summary(m_lure, corr = FALSE)
+```
+
+### Predicted probabilities
+
+As in the guide, `predict(..., re.form = NA)` gives the predicted lure false-recognition probability for an "average" participant (random effect = 0) in every cell:
+
+```{r predict-lure}
+nd <- expand.grid(lang = levels(lure$lang), native = levels(lure$native))
+nd$p_hat <- predict(m_lure, newdata = nd, type = "response", re.form = NA)
+nd
+```
+
+### Odds ratios
+
+Coefficients exponentiated with (Wald) 95% confidence intervals. They are relative to the reference cell (L1, Danish natives), so read them together with the predicted probabilities above.
+
+```{r odds-lure}
+round(exp(cbind(OR = fixef(m_lure),
+                confint(m_lure, parm = "beta_", method = "Wald"))), 3)
+```
+
+### Random effect
+
+Standard deviation of the participant intercepts on the log-odds scale, with a profile confidence interval:
+
+```{r ranef-lure}
+VarCorr(m_lure)
+confint(m_lure, parm = "theta_", oldNames = FALSE)
+```
+
+## Simulating from the model (100 simulations)
+
+As in the guide: if the model is good, data simulated from it should look like the data we observed.
+
+```{r sim-lure}
+set.seed(2026)
+sim_l <- simulate(m_lure, nsim = 100)
+
+grp <- list(lang = lure$lang, native = lure$native)
+obs <- aggregate(lure$y, by = grp, FUN = mean)
+# note: FUN = mean can't be passed through lapply (lapply has its own FUN argument)
+agg_sim <- function(sim, by) do.call(rbind, lapply(sim, function(s) aggregate(s, by = by, FUN = mean)))
+s_df_l <- agg_sim(sim_l, grp)
+
+ggplot() +
+  geom_jitter(aes(y = x, x = lang), data = s_df_l,
+              width = 0.2, height = 0, shape = 1, alpha = 1/2) +
+  geom_point(aes(y = x, x = lang), data = obs, size = 4, color = "blue") +
+  facet_wrap(~native) +
+  labs(x = "Test language", y = "Lure false-recognition rate",
+       title = "m_lure: observed (blue) vs 100 simulated data sets")
+```
+
+### Per-participant check
+
+The group-level plot can look fine while individual participants are badly predicted. Here we compare each participant's observed lure rate (blue) with the middle 95% of the 100 simulated rates for that participant.
+
+```{r sim-lure-pp}
+pp_grp <- list(id = lure$id, lang = lure$lang, native = lure$native)
+obs_pp_l <- aggregate(lure$y, by = pp_grp, FUN = mean)
+sim_pp <- agg_sim(sim_l, pp_grp)
+sim_int <- aggregate(x ~ id + lang + native, data = sim_pp,
+                     FUN = quantile, probs = c(0.025, 0.975))
+sim_int <- do.call(data.frame, sim_int)
+
+ggplot() +
+  geom_linerange(aes(x = id, ymin = x.2.5., ymax = x.97.5.), data = sim_int,
+                 linewidth = 1, alpha = 0.5) +
+  geom_point(aes(x = id, y = x), data = obs_pp_l, color = "blue", size = 2) +
+  facet_grid(lang ~ native, scales = "free_x", space = "free_x") +
+  labs(x = "Participant", y = "Lure false-recognition rate",
+       title = "Observed lure rate per participant vs 95% simulation interval")
+```
+
+## Comparing with a model without the interaction
+
+Like the "wrong model" in the guide: a model with only main effects. If it is systematically off in the simulation plot, and the likelihood-ratio test favours `m_lure`, the L1 to L2 change differs between Danish and Spanish natives.
+
+```{r fit-lure0}
+m_lure0 <- glmer(y ~ lang + native + (1 | id),
+                 data = lure, family = binomial)
+
+sim_l0 <- simulate(m_lure0, nsim = 100)
+s_df_l0 <- agg_sim(sim_l0, grp)
+
+ggplot() +
+  geom_jitter(aes(y = x, x = lang), data = s_df_l0,
+              width = 0.2, height = 0, shape = 1, alpha = 1/2) +
+  geom_point(aes(y = x, x = lang), data = obs, size = 4, color = "blue") +
+  facet_wrap(~native) +
+  labs(x = "Test language", y = "Lure false-recognition rate",
+       title = "m_lure0 (no interaction): observed (blue) vs 100 simulated data sets")
+
+anova(m_lure0, m_lure)
+```
+
+## Random effects: to be discussed
+
+**How the random effect enters the model.** We do *not* give the model a distribution with fixed numbers. `(1 | id)` tells `glmer()` to *assume* every participant has their own offset $u_j$ on the log-odds scale, drawn from a normal distribution with mean 0 and an **unknown** SD $\sigma_u$. The model *estimates* $\sigma_u$ from the data (the `Std.Dev.` under "Random effects"). That is the only assumption: normality on the logit scale, centred at 0. In the guide's notation:
+
+$$\text{Prob}(y_{ij} = 1) = \text{logit}^{-1}\big(\beta_0 + \beta_1 \text{L2}_{ij} + \beta_2 \text{Spanish}_j + \beta_3 \text{L2}_{ij} \times \text{Spanish}_j + u_j\big), \qquad u_j \sim N(0, \sigma_u^2)$$
+
+(The guide's simulation section works the other way round: there *we* chose the SD (0.03) to generate fake data. When fitting, the SD is estimated.)
+
+**Open choices:**
+
+1.  `(1 | id)`: participant intercept only (current model `m_lure`).
+2.  `(1 + lang | id)`: random slope, so the L1 to L2 change can differ per participant.
+3.  `order` (which language came first) as an extra fixed effect to control for the counterbalancing.
+
+Word lists (themes) also differ in how strong their lure is, e.g. "sleep" vs "rough", which would call for a crossed `(1 | list)`. `critical_lure_summary.csv` does not contain the word list (`trial_id` is only the presentation position), so this random effect cannot be fitted on this file.
+
+The candidates are fitted below so we can compare them. Larger models are only worth it if they are not singular and the likelihood-ratio test / AIC supports them.
+
+```{r random-candidates}
+ctrl <- glmerControl(optimizer = "bobyqa")
+m_lure_slope <- glmer(y ~ lang * native + (1 + lang | id),
+                      data = lure, family = binomial, control = ctrl)
+m_lure_order <- glmer(y ~ lang * native + order + (1 | id),
+                      data = lure, family = binomial, control = ctrl)
+
+VarCorr(m_lure_slope)
+sapply(list(m_lure = m_lure, m_lure_slope = m_lure_slope, m_lure_order = m_lure_order),
+       isSingular)
+
+anova(m_lure, m_lure_slope)
+anova(m_lure, m_lure_order)
+
+# fixed effects of the main model vs the random-slope model
+summary(m_lure_slope, corr = FALSE)
+```
